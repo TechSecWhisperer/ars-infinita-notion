@@ -25,6 +25,7 @@ concurrency:
 
 jobs:
   publish:
+    environment: npm-publish
     name: Publish authorized player release
     if: github.repository == 'TechSecWhisperer/ars-infinita-notion' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
