@@ -7,11 +7,12 @@ These notes are for anyone, person or coding agent, working on the website.
 
 ## Scope
 
-- Work only inside `site/`. The Pages workflow, `.github/workflows/pages.yml`, builds and deploys this
-  folder. The maintainer owns it: if it needs a change, describe the change in your PR or in an issue.
-- Don't change anything else in the repository: `packages/`, `plugins/`, `tools/`, `tests/`, `docs/`,
-  release files, or other workflows. If the website needs a change somewhere else, open an issue that
-  describes it instead.
+- Work only inside `site/`.
+- Never add or edit anything under `.github/`, including workflows. The repository owner maintains the
+  Pages workflow and every other workflow. If the site needs a workflow change, such as a build step,
+  describe it in your PR or in an issue.
+- Don't change anything else in the repository either: `packages/`, `plugins/`, `tools/`, `tests/`,
+  `docs/` or release files. If the website needs a change somewhere else, open an issue that describes it.
 - `docs/` holds the player guides as Markdown. Link to them from the site; don't copy them. One source per
   page means they can't drift apart.
 
@@ -57,8 +58,7 @@ isn't the end of the task. Keep watching it:
   private repositories, and no notes about internal tooling.
 - **Paths:** the site is served under `/ars-infinita-notion/`. Use relative links, or a configured base
   path, so pages and assets resolve.
-- **Pin your dependencies.** If the site needs packages, use a lockfile with exact versions. Pin workflow
-  actions to a full commit SHA.
+- **Pin your dependencies.** If the site needs packages, use a lockfile with exact versions.
 - **No tracking.** No analytics, ad or third-party tracking scripts.
 - **Accessible and fast.** Use semantic HTML, alt text on images, readable contrast, and no heavy client-side
   frameworks unless a page needs one.
@@ -67,10 +67,10 @@ isn't the end of the task. Keep watching it:
 
 ## Pages workflow
 
-`.github/workflows/pages.yml` is already in place:
+The repository owner maintains `.github/workflows/pages.yml`. Don't edit it. It:
 
-- on pull requests that touch `site/**`, it checks the build only, with no deploy;
-- on push to `main` touching `site/**`, and on manual dispatch, it deploys `site/` as-is to GitHub Pages.
+- checks the build on pull requests that touch `site/**`, with no deploy;
+- deploys `site/` as committed to GitHub Pages on push to `main` and on manual dispatch.
 
-It publishes the folder exactly as committed. Nothing deploys until `site/index.html` exists. If you add a static site
-generator, the workflow needs a build step first: ask for it in your PR rather than editing the workflow.
+Nothing deploys until `site/index.html` exists. If you add a static site generator, the workflow needs a
+build step first: ask for it in your PR.
