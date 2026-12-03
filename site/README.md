@@ -37,6 +37,20 @@ The Pages workflow builds the site.
 4. After merge, the Pages workflow deploys the site. Nothing is published from a branch or by hand.
    There is no `gh-pages` branch.
 
+## Watch your pull request until it merges
+
+Automated checks and scanners run on every pull request, and a reviewer may leave findings. Opening the PR
+isn't the end of the task. Keep watching it:
+
+- Check the PR's checks and review comments after each push, for example with
+  `gh pr checks <number> --watch` and `gh pr view <number> --comments`.
+- Fix every failing check and every review finding with a new commit on the same branch. Don't open a new PR,
+  and don't dismiss or resolve a finding without fixing it or replying with the reason.
+- Code scanning and secret scanning results also appear on the PR. Treat them as blocking.
+- If a check fails for a reason outside `site/`, say so in a PR comment. Don't change files outside your
+  scope to make it pass.
+- The PR is done when it is merged, not when it is opened.
+
 ## Rules for the site
 
 - **Public content only.** No secrets, tokens, API keys, email addresses or personal details. No links to
