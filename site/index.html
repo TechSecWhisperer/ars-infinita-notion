@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Ars Infinita — A.I.N · Stop tracking your job hunt in a spreadsheet. Play it instead</title>
+    <meta name="description" content="Ars Infinita Notion (A.I.N) turns your job hunt into an RPG inside your own Notion workspace. Duplicate the free Seed, connect your AI agent, install the player, then run /awaken." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#140826;
+        --surface:#ffffff;
+        --surface-2:#f6f7f9;
+        --ink:#0d1526;
+        --ink-2:#3c465c;
+        --muted:#667085;
+        --line:#dde1e8;
+        --accent:#0369a1;
+        --accent-strong:#0284c7;
+        --accent-soft:#e0f2fe;
+        --violet:#7c3aed;
+        --good:#15803d;
+        --sys-bg:#060b16;
+        --sys-panel:#0a1424;
+        --sys-line:rgba(56,189,248,.38);
+        --sys-cyan:#38bdf8;
+        --sys-cyan-dim:#7dd3fc;
+        --sys-ink:#e6f4ff;
+        --sys-muted:#8fb3cc;
+        --radius:18px;
+        --shadow:0 18px 44px rgba(2,0,10,.48), 0 0 42px rgba(168,85,247,.16);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0d0518;
+          --surface:#0a111f;
+          --surface-2:#0e1626;
+          --ink:#eaf1fb;
+          --ink-2:#c3cede;
+          --muted:#8b98ad;
+          --line:#1d2a42;
+          --accent:#38bdf8;
+          --accent-strong:#7dd3fc;
+          --accent-soft:#0b2237;
+          --violet:#a78bfa;
+          --good:#4ade80;
+          --shadow:0 10px 30px rgba(0,0,0,.45);
+        }
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; background-color:#0d0518; }
+      body{
+        margin:0;
+        /* Background matched to the reference: deep purple, dark and moody,
+           with glowing pink / violet accents and a pale lavender mist low down.
+           Buttons and card colours are intentionally unchanged for now. */
+        background-color:#0d0518;
+        background-image:
+          radial-gradient(720px 460px at 8% -4%, rgba(240,121,255,.34), rgba(240,121,255,0) 62%),
+          radial-gradient(860px 560px at 94% 4%, rgba(168,85,247,.38), rgba(168,85,247,0) 64%),
+          radial-gradient(640px 420px at 78% 34%, rgba(217,70,239,.16), rgba(217,70,239,0) 66%),
+          radial-gradient(1100px 640px at 50% 112%, rgba(196,181,253,.20), rgba(196,181,253,0) 62%),
+          radial-gradient(900px 700px at 50% 58%, rgba(76,29,149,.26), rgba(76,29,149,0) 70%),
+          linear-gradient(180deg, #210a42 0%, #150728 34%, #0d0518 68%, #07020f 100%);
+        background-attachment:fixed;
+        color:var(--ink);
+        font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+        font-size:16.5px;
+        line-height:1.55;
+        -webkit-font-smoothing:antialiased;
+      }
+      h1,h2,h3,.sora{ font-family:"Sora",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+      .mono{ font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace; }
+      a{ color:var(--accent); }
+      button{ font:inherit; cursor:pointer; }
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){ min-height:2.75rem; }
+      :focus-visible{ outline:3px solid var(--accent); outline-offset:2px; border-radius:6px; }
+
+      .wrap{ max-width:940px; margin:0 auto; padding:22px 16px 56px; }
+      .card{
+        background:var(--surface);
+        border:1px solid var(--line);
+        border-radius:var(--radius);
+        box-shadow:var(--shadow);
+        padding:clamp(22px,4.5vw,44px);
+        margin-bottom:18px;
+      }
+      .card.tight{ padding:clamp(18px,3.5vw,30px); }
+
+      /* ---------- Page numbers (for editing together) ---------- */
+      .page-tag{
+        display:inline-flex; align-items:center; gap:8px;
+        font-family:"JetBrains Mono",monospace; font-size:.72rem; font-weight:700;
+        letter-spacing:.07em; text-transform:uppercase;
+        color:var(--accent); background:var(--accent-soft);
+        border:1px solid var(--line); border-radius:999px; padding:4px 11px 4px 4px; margin-bottom:14px;
+      }
+      .page-tag b{
+        display:inline-flex; align-items:center; justify-content:center;
+        width:24px; height:24px; border-radius:50%; flex:none;
+        background:var(--accent-strong); color:#fff; font-size:.82rem; letter-spacing:0;
+      }
+      @media (prefers-color-scheme: dark){ .page-tag b{ color:#04121f; } }
+      .final .page-tag{ margin-left:auto; margin-right:auto; }
+      .page-map{
+        background:var(--surface); border:1px solid var(--line); border-radius:14px;
+        box-shadow:var(--shadow); padding:16px 18px; margin-bottom:18px;
+      }
+      .page-map-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 12px; }
+      .page-map-head strong{ font-family:"Sora",sans-serif; font-size:.98rem; }
+      .page-map-head span{ color:var(--muted); font-size:.88rem; }
+      .page-map ol{ list-style:none; margin:12px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+      .page-map li a{
+        display:inline-flex; align-items:center; gap:7px; text-decoration:none;
+        font-size:.88rem; font-weight:600; color:var(--ink-2);
+        border:1px solid var(--line); background:var(--surface-2);
+        padding:7px 11px 7px 7px; border-radius:999px; min-height:2.4rem;
+      }
+      .page-map li a:hover{ border-color:var(--accent); color:var(--ink); }
+      .page-map li a b{
+        display:inline-flex; align-items:center; justify-content:center;
+        width:22px; height:22px; border-radius:50%; flex:none;
+        background:var(--ink); color:#f3efff; font-family:"JetBrains Mono",monospace; font-size:.75rem;
+      }
+      @media (prefers-color-scheme: dark){ .page-map li a b{ background:var(--sys-cyan); color:#04121f; } }
+
+      /* ---------- Hero ---------- */
+      .brandrow{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:26px; }
+      .brand{ font-family:"Sora",sans-serif; font-weight:800; letter-spacing:.02em; font-size:1.02rem; }
+      .brand .ain{ color:var(--accent); }
+      .pill{
+        display:inline-flex; align-items:center; gap:6px;
+        font-family:"JetBrains Mono",monospace; font-size:.72rem; font-weight:600;
+        letter-spacing:.06em; text-transform:uppercase;
+        border:1px solid var(--line); border-radius:999px; padding:5px 11px; color:var(--ink-2);
+        background:var(--surface-2);
+      }
+      .pill .dot{ width:7px; height:7px; border-radius:50%; background:var(--good); }
+      .brandrow .spacer{ flex:1; }
+      .stars-link{
+        display:inline-flex; align-items:center; gap:7px; text-decoration:none;
+        font-weight:600; font-size:.92rem; color:var(--ink);
+        border:1px solid var(--line); background:var(--surface-2);
+        padding:9px 14px; border-radius:12px; min-height:2.75rem;
+      }
+      .stars-link:hover{ border-color:var(--accent); }
+
+      .aud-label{ font-size:.95rem; color:var(--muted); margin:0 0 10px; font-weight:600; }
+      .aud-tabs{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px; }
+      .aud-tab{
+        border:1px solid var(--line); background:var(--surface-2); color:var(--ink-2);
+        border-radius:999px; padding:10px 16px; font-weight:600; font-size:.95rem; min-height:2.75rem;
+      }
+      .aud-tab[aria-selected="true"]{ background:var(--ink); color:#f3efff; border-color:var(--ink); }
+      @media (prefers-color-scheme: dark){
+        .aud-tab[aria-selected="true"]{ background:var(--sys-cyan); color:#04121f; border-color:var(--sys-cyan); }
+      }
+
+      h1{ font-size:clamp(2rem,6.2vw,3.35rem); line-height:1.08; letter-spacing:-.015em; margin:0 0 16px; font-weight:800; max-width:16em; }
+      .lede{ font-size:clamp(1.05rem,2.6vw,1.22rem); color:var(--ink-2); margin:0 0 8px; max-width:38em; }
+      .lede strong{ color:var(--ink); }
+      .no-github{ font-size:.98rem; color:var(--muted); margin:0 0 26px; }
+      .no-github strong{ color:var(--ink-2); }
+
+      .cta-row{ display:flex; flex-wrap:wrap; gap:12px; align-items:stretch; }
+      .btn{
+        display:inline-flex; align-items:center; justify-content:center; gap:9px;
+        text-decoration:none; font-weight:700; font-size:1.02rem;
+        border-radius:13px; padding:14px 22px; min-height:3.25rem; border:1px solid transparent;
+        transition:transform .12s ease, border-color .12s ease, background .12s ease;
+      }
+      .btn:active{ transform:scale(.985); }
+      .btn-primary{ background:var(--accent-strong); color:#fff; }
+      @media (prefers-color-scheme: dark){ .btn-primary{ color:#04121f; } }
+      .btn-primary:hover{ filter:brightness(1.07); }
+      .btn-ghost{ background:var(--surface); color:var(--ink); border-color:var(--line); }
+      .btn-ghost:hover{ border-color:var(--accent); }
+      .btn small{ font-weight:500; opacity:.75; font-size:.82rem; }
+
+      /* ---------- Demo / System window ---------- */
+      .demo-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 16px; margin-bottom:6px; }
+      h2{ font-size:clamp(1.35rem,3.6vw,1.8rem); margin:0 0 10px; letter-spacing:-.01em; font-weight:700; }
+      .section-sub{ color:var(--ink-2); margin:0 0 20px; max-width:42em; }
+      .syswin{
+        background:var(--sys-bg); border:1px solid var(--sys-line); border-radius:14px;
+        color:var(--sys-ink); overflow:hidden;
+        box-shadow:0 0 0 1px rgba(56,189,248,.08), 0 18px 44px rgba(2,10,24,.35);
+      }
+      .sysbar{
+        display:flex; align-items:center; gap:10px; padding:11px 14px;
+        border-bottom:1px solid rgba(56,189,248,.22); background:var(--sys-panel);
+        font-family:"JetBrains Mono",monospace; font-size:.74rem; letter-spacing:.14em; color:var(--sys-cyan-dim);
+      }
+      .sysbar .lights{ display:flex; gap:6px; }
+      .sysbar .lights i{ width:9px; height:9px; border-radius:50%; background:#1e3a52; display:block; }
+      .sysbar .lights i:first-child{ background:var(--sys-cyan); }
+      .sysbar .right{ margin-left:auto; letter-spacing:.05em; color:var(--sys-muted); }
+      .sysbody{ padding:18px 16px 20px; }
+      .linkrow{
+        display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+        background:#081120; border:1px solid rgba(56,189,248,.25); border-radius:10px; padding:10px 12px;
+        font-family:"JetBrains Mono",monospace; font-size:.82rem; color:var(--sys-cyan-dim);
+        word-break:break-all;
+      }
+      .linkrow .tag{ color:#04121f; background:var(--sys-cyan); font-weight:700; border-radius:6px; padding:2px 8px; font-size:.7rem; letter-spacing:.08em; flex:none; }
+      .questlog{ list-style:none; margin:16px 0 0; padding:0; display:grid; gap:9px; }
+      .questlog li{
+        display:flex; gap:12px; align-items:flex-start;
+        border:1px solid rgba(56,189,248,.16); border-radius:10px; padding:11px 13px;
+        background:rgba(56,189,248,.04);
+        opacity:.28; transform:translateY(4px);
+        transition:opacity .45s ease, transform .45s ease, border-color .45s ease;
+      }
+      .questlog li.on{ opacity:1; transform:none; border-color:rgba(56,189,248,.45); }
+      .questlog .cmd{ font-family:"JetBrains Mono",monospace; font-weight:700; color:var(--sys-cyan); font-size:.86rem; flex:none; min-width:86px; }
+      .questlog .what{ font-size:.94rem; color:var(--sys-ink); }
+      .questlog .what span{ display:block; color:var(--sys-muted); font-size:.84rem; }
+      .questlog .xp{ margin-left:auto; flex:none; font-family:"JetBrains Mono",monospace; font-weight:700; color:#fbbf24; font-size:.86rem; }
+      .hud{ display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:18px; }
+      .levelbadge{
+        flex:none; text-align:center; border:1px solid var(--sys-line); border-radius:12px;
+        padding:8px 16px; background:var(--sys-panel);
+      }
+      .levelbadge .lv{ font-family:"Sora",sans-serif; font-weight:800; font-size:1.7rem; line-height:1; color:#fff; }
+      .levelbadge .lvlab{ font-family:"JetBrains Mono",monospace; font-size:.64rem; letter-spacing:.18em; color:var(--sys-muted); }
+      .xpwrap{ flex:1 1 220px; }
+      .xpmeta{ display:flex; justify-content:space-between; font-family:"JetBrains Mono",monospace; font-size:.74rem; color:var(--sys-muted); margin-bottom:6px; letter-spacing:.06em; }
+      .xpmeta b{ color:var(--sys-cyan-dim); font-weight:600; }
+      .xpbar{ height:12px; border-radius:999px; background:#0d1c30; border:1px solid rgba(56,189,248,.25); overflow:hidden; }
+      .xpfill{ height:100%; width:0%; border-radius:999px; background:var(--sys-cyan); transition:width .7s ease; }
+      .levelup{
+        display:none; margin-top:14px; text-align:center; font-family:"JetBrains Mono",monospace;
+        letter-spacing:.22em; font-size:.8rem; color:#fbbf24; border:1px dashed rgba(251,191,36,.5);
+        border-radius:10px; padding:10px;
+      }
+      .levelup.show{ display:block; }
+      .demo-controls{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; align-items:center; }
+      .demo-note{ font-size:.88rem; color:var(--muted); margin:12px 0 0; }
+      /* Real-interface demo — frames from a real recording, example data only */
+      .demo-progress{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+      .demo-progress span{ font-family:"JetBrains Mono",monospace; font-size:.68rem; letter-spacing:.06em; padding:5px 9px; border-radius:999px; border:1px solid rgba(56,189,248,.22); color:var(--sys-muted); background:rgba(56,189,248,.04); }
+      .demo-progress span.on{ color:#04121f; background:var(--sys-cyan); border-color:var(--sys-cyan); font-weight:700; }
+      .shot-stage{
+        position:relative; border:1px solid rgba(56,189,248,.25); border-radius:12px; overflow:hidden;
+        background:#fff; aspect-ratio:8/5;
+      }
+      .shot{
+        position:absolute; inset:0; margin:0; opacity:0; transition:opacity .6s ease;
+        display:flex; flex-direction:column; pointer-events:none;
+      }
+      .shot.on{ opacity:1; pointer-events:auto; }
+      .shot img{ flex:1 1 auto; min-height:0; width:100%; object-fit:cover; object-position:top center; display:block; }
+      .shot figcaption{
+        flex:none; display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline;
+        background:var(--sys-panel); color:var(--sys-ink);
+        border-top:1px solid rgba(56,189,248,.25); padding:10px 13px; font-size:.92rem;
+      }
+      .shot figcaption b{ font-family:"JetBrains Mono",monospace; font-size:.7rem; letter-spacing:.1em; color:var(--sys-cyan); white-space:nowrap; }
+      .shot-timer{ height:4px; background:#0d1c30; border-radius:0 0 12px 12px; overflow:hidden; margin-top:-4px; }
+      .shot-timer i{ display:block; height:100%; width:0%; background:var(--sys-cyan); }
+      body.no-anim .shot-stage{ aspect-ratio:auto; }
+      body.no-anim .shot{ position:static; opacity:1; margin-bottom:12px; border:1px solid rgba(56,189,248,.25); border-radius:12px; overflow:hidden; }
+      body.no-anim .shot img{ flex:none; height:auto; }
+
+      /* ---------- Steps ---------- */
+      .steps{ list-style:none; counter-reset:step; margin:0; padding:0; display:grid; gap:14px; }
+      @media (min-width:760px){ .steps{ grid-template-columns:repeat(2,1fr); } }
+      .steps li{ background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:18px; }
+      .steps .num{
+        display:inline-flex; align-items:center; justify-content:center;
+        width:34px; height:34px; border-radius:50%;
+        background:var(--ink); color:#f3efff; font-family:"Sora",sans-serif; font-weight:800; font-size:1rem; margin-bottom:10px;
+      }
+      @media (prefers-color-scheme: dark){ .steps .num{ background:var(--sys-cyan); color:#04121f; } }
+      .steps h3{ margin:0 0 6px; font-size:1.05rem; }
+      .steps p{ margin:0; color:var(--ink-2); font-size:.95rem; }
+      .steps code{ font-family:"JetBrains Mono",monospace; font-size:.85em; background:var(--accent-soft); padding:1px 6px; border-radius:6px; }
+      .step-cta{ margin-top:14px; width:100%; }
+      .step-awaken{ margin-top:14px; }
+      .steps li.step-wide{ grid-column:1 / -1; }
+      .install-inside{ margin-top:16px; }
+      .install-inside .section-sub{ margin-bottom:16px; }
+      .steps-solo{ margin-top:26px; }
+      @media (min-width:760px){ .steps.steps-solo{ grid-template-columns:1fr; } }
+
+      /* ---------- Install ---------- */
+      .host-tabs{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+      .host-tab{
+        border:1px solid var(--line); background:var(--surface-2); color:var(--ink-2);
+        border-radius:10px; padding:9px 15px; font-weight:600; font-size:.94rem; min-height:2.75rem;
+      }
+      .host-tab[aria-selected="true"]{ background:var(--accent-soft); color:var(--accent); border-color:var(--accent); }
+      .host-panel[hidden]{ display:none; }
+      .host-panel p{ color:var(--ink-2); margin:0 0 12px; font-size:.96rem; }
+      .codeblock{
+        background:var(--sys-bg); border:1px solid var(--line); border-radius:12px; margin:0 0 12px; overflow:hidden;
+      }
+      .codeblock .cb-head{
+        display:flex; align-items:center; gap:10px; padding:8px 8px 8px 14px;
+        border-bottom:1px solid rgba(56,189,248,.18); background:var(--sys-panel);
+      }
+      .codeblock .cb-head span{ font-family:"JetBrains Mono",monospace; font-size:.74rem; letter-spacing:.08em; color:var(--sys-muted); text-transform:uppercase; }
+      .copy-btn{
+        margin-left:auto; flex:none; border:1px solid rgba(56,189,248,.45); background:transparent; color:var(--sys-cyan);
+        border-radius:8px; padding:7px 14px; font-family:"JetBrains Mono",monospace; font-size:.78rem; font-weight:600; min-height:2.4rem;
+      }
+      .copy-btn:hover{ background:rgba(56,189,248,.12); }
+      .copy-btn.done{ color:#4ade80; border-color:rgba(74,222,128,.6); }
+      .codeblock pre{
+        margin:0; padding:14px;
+        font-family:"JetBrains Mono",monospace; font-size:.85rem; line-height:1.65; color:var(--sys-ink);
+        white-space:pre-wrap; word-break:break-word;
+      }
+      .codeblock pre .c{ color:#5b7d99; }
+      .plain-steps{ margin:0 0 12px; padding-left:1.25em; color:var(--ink-2); font-size:.96rem; }
+      .plain-steps li{ margin-bottom:7px; }
+      .then-awaken{
+        display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+        background:var(--accent-soft); border-radius:12px; padding:13px 16px; margin-top:4px;
+      }
+      .then-awaken .mono{ font-weight:700; font-size:1.05rem; }
+      .then-awaken p{ margin:0; color:var(--ink-2); font-size:.94rem; flex:1 1 240px; }
+
+      /* ---------- What you get ---------- */
+      .loop{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
+      @media (min-width:760px){ .loop{ grid-template-columns:1fr 1fr; column-gap:34px; } }
+      .loop li{ display:flex; gap:14px; padding:15px 2px; border-bottom:1px solid var(--line); align-items:flex-start; }
+      .loop li:last-child{ border-bottom:none; }
+      .loop .cmd{
+        flex:none; font-family:"JetBrains Mono",monospace; font-weight:700; font-size:.82rem;
+        background:var(--surface-2); border:1px solid var(--line); border-radius:8px; padding:5px 9px; color:var(--accent); margin-top:2px;
+      }
+      .loop h3{ margin:0 0 3px; font-size:1rem; }
+      .loop p{ margin:0; color:var(--ink-2); font-size:.94rem; }
+
+      /* ---------- All 27 commands (Option A chips) ---------- */
+      .cmd-group-label{ font-weight:700; font-size:.98rem; color:var(--ink); margin:22px 0 10px; }
+      .cmd-group-label:first-of-type{ margin-top:4px; }
+      .cmd-group-label span{ font-weight:500; color:var(--muted); font-size:.88rem; }
+      .cmd-chips{ display:flex; flex-wrap:wrap; gap:10px; }
+      .cmd-chips-small{ gap:8px; }
+      .cmd-chip{
+        font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+        border-radius:999px; line-height:1; white-space:nowrap;
+      }
+      button.cmd-chip{ cursor:pointer; }
+      .cmd-chip-big{
+        background:var(--accent-strong); border:1px solid var(--accent-strong); color:#fff;
+        font-weight:700; font-size:1.08rem; letter-spacing:-.01em;
+        padding:14px 22px; min-height:3rem;
+        box-shadow:0 6px 16px rgba(232,73,38,.22);
+      }
+      .cmd-chip-big:hover{ background:#D93E1E; border-color:#D93E1E; }
+      .cmd-chip-big.done{ background:var(--good); border-color:var(--good); color:#fff; }
+      .cmd-chip-small{
+        background:var(--surface-2); border:1px solid var(--line); color:var(--ink-2);
+        font-weight:600; font-size:.85rem;
+        padding:8px 13px; min-height:2.4rem;
+      }
+      .cmd-chip-small:hover{ border-color:var(--ink); color:var(--ink); }
+      .cmd-chip-small.done{ color:var(--good); border-color:var(--good); }
+      .cmd-note{ font-size:.88rem; color:var(--muted); margin:18px 0 0; }
+      /* Minimal labels — just what each command means, nothing more */
+      .cmd-list-big{ display:grid; gap:12px; }
+      @media (min-width:680px){ .cmd-list-big{ grid-template-columns:1fr 1fr; } }
+      .cmd-item-big{ display:flex; align-items:center; gap:14px; min-width:0; }
+      .cmd-item-big .cmd-chip{ flex:none; }
+      .cmd-desc-big{ font-weight:600; color:var(--ink); font-size:1rem; line-height:1.3; }
+      .cmd-list-small{ display:grid; gap:10px 22px; }
+      @media (min-width:680px){ .cmd-list-small{ grid-template-columns:1fr 1fr; } }
+      @media (min-width:900px){ .cmd-list-small{ grid-template-columns:1fr 1fr 1fr; } }
+      .cmd-item-small{ display:flex; align-items:center; gap:10px; min-width:0; }
+      .cmd-item-small .cmd-chip{ flex:none; }
+      .cmd-desc-small{ color:var(--ink-2); font-size:.9rem; line-height:1.3; }
+
+      /* ---------- FAQ ---------- */
+      details{ border-bottom:1px solid var(--line); }
+      details:last-of-type{ border-bottom:none; }
+      summary{ cursor:pointer; font-weight:700; font-family:"Sora",sans-serif; font-size:1rem; padding:15px 4px; list-style:none; display:flex; justify-content:space-between; gap:12px; align-items:center; }
+      summary::-webkit-details-marker{ display:none; }
+      summary::after{ content:"+"; font-size:1.3rem; color:var(--accent); flex:none; }
+      details[open] summary::after{ content:"–"; }
+      details .ans{ padding:0 4px 16px; color:var(--ink-2); font-size:.96rem; max-width:44em; }
+      details .ans p{ margin:0 0 8px; }
+
+      .final{ text-align:center; }
+      .final h2{ margin-bottom:8px; }
+      .final p{ color:var(--ink-2); margin:0 auto 22px; max-width:36em; }
+      .final .cta-row{ justify-content:center; }
+      footer{ text-align:center; color:#c9b8ec; font-size:.88rem; padding:6px 10px 0; }
+      footer nav{ display:flex; flex-wrap:wrap; gap:6px 20px; justify-content:center; margin-bottom:10px; }
+      footer a{ color:#eadffc; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; min-height:2rem; padding:4px 2px; }
+      footer a:hover{ color:#f0abfc; }
+
+            .toast{
+        position:fixed; left:50%; bottom:22px; transform:translate(-50%,80px);
+        background:var(--ink); color:#f3efff; font-weight:600; font-size:.92rem;
+        padding:12px 20px; border-radius:999px; box-shadow:var(--shadow); z-index:50;
+        transition:transform .3s ease; pointer-events:none; max-width:calc(100vw - 32px); text-align:center;
+      }
+      .toast.show{ transform:translate(-50%,0); }
+      @media (prefers-color-scheme: dark){ .toast{ color:#150728; } }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        *{ transition:none !important; }
+      }
+    
+      /* ---------- Restyle: matched to the demo film ----------
+         The film's look, applied across the whole site: a pale off-white
+         ground with faint concentric rings, near-black ink, tight bold
+         grotesque type, white cards, pill buttons, and one burnt-orange
+         accent (#E84926) — the orange pill / full stop from the film. */
+      :root{
+        --bg:#ECEDE6;
+        --surface:#FDFDFA;
+        --surface-2:#F3F3EC;
+        --ink:#111110;
+        --ink-2:#3D3D38;
+        --muted:#74746A;
+        --line:#DEDED2;
+        --accent:#C93A1C;
+        --accent-strong:#E84926;
+        --accent-soft:#FDEEE8;
+        --violet:#E84926;
+        --good:#2E7D43;
+        --sys-bg:#151513;
+        --sys-panel:#1E1E1B;
+        --sys-line:rgba(232,73,38,.45);
+        --sys-cyan:#FF6B4A;
+        --sys-cyan-dim:#FFC9B8;
+        --sys-ink:#F4F3EC;
+        --sys-muted:#A9A89C;
+        --radius:20px;
+        --shadow:0 14px 34px rgba(31,32,24,.08), 0 2px 8px rgba(31,32,24,.05);
+        color-scheme:light;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#ECEDE6;
+          --surface:#FDFDFA;
+          --surface-2:#F3F3EC;
+          --ink:#111110;
+          --ink-2:#3D3D38;
+          --muted:#74746A;
+          --line:#DEDED2;
+          --accent:#C93A1C;
+          --accent-strong:#E84926;
+          --accent-soft:#FDEEE8;
+          --violet:#E84926;
+          --good:#2E7D43;
+          --shadow:0 14px 34px rgba(31,32,24,.08), 0 2px 8px rgba(31,32,24,.05);
+        }
+      }
+      html{ background-color:#ECEDE6; }
+      body{
+        background-color:#ECEDE6;
+        background-image:
+          repeating-radial-gradient(circle at 74% 26%, rgba(17,17,16,0) 0 118px, rgba(17,17,16,.055) 118px 119.5px),
+          repeating-radial-gradient(circle at 12% 88%, rgba(17,17,16,0) 0 148px, rgba(17,17,16,.04) 148px 149.5px),
+          linear-gradient(180deg, #F1F1EA 0%, #ECEDE6 55%, #E9EAE1 100%);
+        background-attachment:fixed;
+        font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+      }
+      h1,h2,h3,.sora,.brand,summary,.steps .num{ font-family:"Inter Tight","Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; }
+      h1{ letter-spacing:-.035em; font-weight:800; }
+      h2{ letter-spacing:-.025em; }
+      h3{ letter-spacing:-.015em; }
+      :focus-visible{ outline-color:var(--accent-strong); }
+
+      .card{ background:var(--surface); border-color:var(--line); }
+      .page-tag{ color:var(--ink-2); background:#fff; border-color:var(--line); font-family:"Inter",sans-serif; letter-spacing:.09em; }
+      .page-tag b{ background:var(--accent-strong); color:#fff; }
+      .page-map{ background:var(--surface); border-color:var(--line); }
+      .page-map li a{ background:var(--surface-2); border-color:var(--line); color:var(--ink-2); }
+      .page-map li a:hover{ border-color:var(--ink); color:var(--ink); }
+      .page-map li a b{ background:var(--ink); color:#fff; }
+
+      .brand .ain{ color:var(--accent-strong); }
+      .pill{ background:#fff; border-color:var(--line); color:var(--ink-2); font-family:"Inter",sans-serif; letter-spacing:.07em; }
+      .pill .dot{ background:var(--accent-strong); }
+      .stars-link{ background:#111110; border-color:#111110; color:#fff; border-radius:999px; }
+      .stars-link:hover{ border-color:var(--accent-strong); background:var(--accent-strong); }
+
+      .aud-tab{ background:#fff; border-color:var(--line); color:var(--ink-2); }
+      .aud-tab[aria-selected="true"]{ background:#111110; color:#fff; border-color:#111110; }
+
+      .btn{ border-radius:999px; letter-spacing:-.01em; }
+      .btn-primary{ background:var(--accent-strong); color:#fff; }
+      .btn-primary:hover{ background:#D93E1E; filter:none; }
+      .btn-ghost{ background:#fff; color:var(--ink); border-color:var(--line); }
+      .btn-ghost:hover{ border-color:var(--ink); }
+
+      /* Demo film window — white, like the film's cards */
+      .syswin{ background:#fff; border-color:var(--line); color:var(--ink); box-shadow:0 14px 34px rgba(31,32,24,.08); border-radius:16px; }
+      .sysbar{ background:#fff; border-bottom:1px solid var(--line); color:var(--muted); font-family:"Inter",sans-serif; letter-spacing:.12em; font-weight:600; }
+      .sysbar .lights i{ background:#D8D8CC; }
+      .sysbar .lights i:first-child{ background:var(--accent-strong); }
+      .sysbar .right{ color:var(--muted); }
+      .video-win video{ display:block; width:100%; aspect-ratio:16/9; background:#ECEDE6; }
+      .linkrow{ background:#151513; border-color:rgba(232,73,38,.35); }
+      .linkrow .tag{ background:var(--accent-strong); color:#fff; }
+
+      .steps li{ background:var(--surface-2); border-color:var(--line); border-radius:16px; }
+      .steps .num{ background:#111110; color:#fff; }
+      .steps code{ background:var(--accent-soft); color:var(--accent); }
+
+      .host-tab{ background:#fff; border-color:var(--line); color:var(--ink-2); border-radius:999px; }
+      .host-tab[aria-selected="true"]{ background:#111110; color:#fff; border-color:#111110; }
+      .codeblock{ border-color:#151513; }
+      .codeblock .cb-head span{ color:var(--sys-muted); }
+      .copy-btn{ color:var(--sys-cyan); border-color:rgba(232,73,38,.5); }
+      .copy-btn:hover{ background:rgba(232,73,38,.14); }
+      .then-awaken{ background:var(--accent-soft); }
+      .copy-btn-2{ border-color:var(--ink); color:var(--ink); background:#fff; border-radius:999px; }
+      .copy-btn-2.done{ color:var(--good); border-color:var(--good); }
+
+      .loop .cmd{ background:#111110; border-color:#111110; color:#fff; }
+      .ffill{ background:var(--accent-strong); }
+      .linkbuilder{ background:var(--surface-2); border-color:var(--line); }
+      .lb-out input{ background:#151513; color:var(--sys-cyan-dim); border-color:#151513; }
+      summary::after{ color:var(--accent-strong); }
+      footer{ color:var(--muted); }
+      footer a{ color:var(--ink); }
+      footer a:hover{ color:var(--accent-strong); }
+      .toast{ background:#111110; color:#fff; }
+
+      /* ---------- Hero — film frame: name, headline, one line ----------
+         Modelled on the demo film's title frame: the name set small and
+         tight above a big grotesque headline with the orange full stop,
+         then the pain line, then a single sentence of what it is. No essay. */
+      #page-1{ padding:clamp(28px,5vw,54px); }
+      .hero-name{
+        font-family:"Inter Tight","Inter",sans-serif; font-weight:800; letter-spacing:-.02em;
+        font-size:clamp(1.15rem,3vw,1.45rem); color:var(--ink); margin:0 0 14px; text-transform:uppercase;
+      }
+      .hero-name span{ color:var(--accent-strong); }
+      #page-1 h1{ font-size:clamp(2.5rem,7vw,4rem); line-height:1.02; max-width:13em; margin:0 0 22px; }
+      #page-1 h1 .stop{ color:var(--accent-strong); }
+      .hero-pain{
+        font-size:clamp(1.14rem,2.8vw,1.34rem); font-weight:600; letter-spacing:-.01em;
+        color:var(--ink); margin:0 0 10px; max-width:32em; line-height:1.4;
+      }
+      .hero-what{ font-size:clamp(1.02rem,2.4vw,1.14rem); color:var(--ink-2); margin:0 0 28px; max-width:36em; line-height:1.55; }
+      .hero-facts{
+        display:grid; grid-template-columns:repeat(3,1fr); gap:18px;
+        margin-top:32px; padding-top:24px; border-top:1px solid var(--line);
+      }
+      .hero-fact b{
+        display:block; font-family:"Inter Tight","Inter",sans-serif; font-weight:800;
+        font-size:1.3rem; letter-spacing:-.02em; color:var(--ink); margin-bottom:3px;
+      }
+      .hero-fact span{ color:var(--muted); font-size:.88rem; line-height:1.45; display:block; }
+      @media (max-width:600px){ .hero-facts{ grid-template-columns:1fr; gap:12px; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ============ HERO ============ -->
+      <section class="card public-section" id="page-1" aria-labelledby="headline">
+        <div class="brandrow">
+          <span class="brand">ARS INFINITA <span class="ain">· A.I.N</span></span>
+          <span class="spacer"></span>
+          <a class="stars-link" href="https://github.com/TechSecWhisperer/ars-infinita-notion" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57l-5.9 3.1 1.13-6.57L2.45 9.44l6.6-.96L12 2.5z"/></svg>
+            Star on GitHub
+          </a>
+        </div>
+
+        <div id="hero-copy">
+          <h1 id="headline">Stop tracking your job hunt in a spreadsheet. Play it instead<span class="stop">.</span></h1>
+          <p class="hero-pain" id="subline">Job hunting can feel miserable — endless applications, little replies, and often a sense that you're not getting anywhere.</p>
+          <p class="hero-what">Ars Infinita turns that grind into a game in your own Notion: every job becomes a quest, your AI scores your fit, researches the company and drafts in your voice — and every real step earns XP in a board that's yours to keep.</p>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://www.notion.so/3a356d8e806b8196855aeb97d1b0a630" target="_blank" rel="noopener">
+            Duplicate the free Notion Seed
+          </a>
+          <a class="btn btn-ghost" href="#demo">See it in action <small>interactive preview</small></a>
+        </div>
+
+        <div class="hero-facts">
+          <div class="hero-fact"><b>Free</b><span>Open source — Notion's free plan is enough, no GitHub account to start</span></div>
+          <div class="hero-fact"><b>~5 min</b><span>To set up — copy-paste only, no code to write</span></div>
+          <div class="hero-fact"><b>Yours to keep</b><span>Private in your Notion — still there months or years later</span></div>
+        </div>
+      </section>
+
+      <!-- ============ DEMO ============ -->
+      <section class="card tight public-section" id="page-2" aria-labelledby="demo-h">
+        <div class="demo-head" id="demo">
+          <h2 id="demo-h">See it in action</h2>
+        </div>
+
+        <div class="syswin video-win">
+          <div class="sysbar">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <span>THE SYSTEM — DEMO FILM</span>
+            <span class="right">48 SECONDS</span>
+          </div>
+          <video id="demo-video" controls playsinline preload="metadata" poster="assets/demo-poster.jpg" src="assets/demo.mp4" aria-label="Demo film for Ars Infinita Notion: job hunting feels like a grind, then The System turns every job into a quest with fit scores and XP, ending on Level up your job hunt.">
+            Sorry — your browser can't play this video. You can still start below: duplicate the free Notion Seed and run /awaken.
+          </video>
+        </div>
+      </section>
+
+      <!-- ============ 4 STEPS ============ -->
+      <section class="card public-section" id="page-3" aria-labelledby="steps-h">
+        <h2 id="steps-h">Start in about 5 minutes</h2>
+        <p class="section-sub">Four steps. No code to write, no GitHub account, nothing to buy — the Notion template is free, and the only typing is copy-paste in Step 3.</p>
+        <ol class="steps">
+          <li>
+            <span class="num" aria-hidden="true">1</span>
+            <h3>Duplicate the Seed</h3>
+            <p>Click the button below. It opens Notion in your browser and copies the Seed into your workspace — that's it installed, and that's all you need to do on the Notion side.</p>
+            <a class="btn btn-primary step-cta" href="https://www.notion.so/3a356d8e806b8196855aeb97d1b0a630" target="_blank" rel="noopener">Duplicate the free Notion Seed</a>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">2</span>
+            <h3>Connect Notion to your AI agent</h3>
+            <p>In your AI agent, find the <strong>Notion connector</strong> and connect it. That's what lets your agent read and update your Seed.</p>
+          </li>
+          <li class="step-wide">
+            <span class="num" aria-hidden="true">3</span>
+            <h3>Install the player — copy &amp; paste</h3>
+            <div class="install-inside" id="step-3-install">
+          <p class="section-sub">Pick your AI agent and copy-paste its commands: every command is one tap to copy, so nobody has to type these by hand.</p>
+
+        <div class="host-tabs" role="tablist" aria-label="Choose your AI agent">
+          <button class="host-tab" role="tab" aria-selected="true" data-host="claude-code">Claude Code</button>
+          <button class="host-tab" role="tab" aria-selected="false" data-host="claude-desktop">Claude app</button>
+          <button class="host-tab" role="tab" aria-selected="false" data-host="codex">Codex</button>
+          <button class="host-tab" role="tab" aria-selected="false" data-host="npx">Other tools (npx)</button>
+        </div>
+
+        <div class="host-panel" data-panel="claude-code">
+          <p>New to Claude Code? Install it first with <span class="mono" style="font-size:.88em">curl -fsSL https://claude.ai/install.sh | bash</span> (Mac / Linux) — then run these in order.</p>
+          <div class="codeblock">
+            <div class="cb-head"><span>1 · Make your project folder</span><button class="copy-btn" type="button" data-copy="mkdir ~/ars-infinita && cd ~/ars-infinita">Copy</button></div>
+            <pre>mkdir ~/ars-infinita &amp;&amp; cd ~/ars-infinita</pre>
+          </div>
+          <div class="codeblock">
+            <div class="cb-head"><span>2 · Connect Notion</span><button class="copy-btn" type="button" data-copy="claude mcp add --scope user --transport http notion https://mcp.notion.com/mcp">Copy</button></div>
+            <pre>claude mcp add --scope user --transport http notion https://mcp.notion.com/mcp</pre>
+          </div>
+          <p>Then start a session, run <span class="mono" style="font-size:.88em">/mcp</span>, pick <strong>notion</strong> → <strong>Authenticate</strong>, and sign in with the workspace holding your Seed copy.</p>
+          <div class="codeblock">
+            <div class="cb-head"><span>3 · Install the player</span><button class="copy-btn" type="button" data-copy="/plugin marketplace add TechSecWhisperer/ars-infinita-notion
+/plugin install the-system-player@ars-infinita-notion">Copy both</button></div>
+            <pre>/plugin marketplace add TechSecWhisperer/ars-infinita-notion
+/plugin install the-system-player@ars-infinita-notion</pre>
+          </div>
+          <p>Finish with <span class="mono" style="font-size:.88em">/reload-plugins</span> — then you're ready for Step 4 below.</p>
+        </div>
+
+        <div class="host-panel" data-panel="claude-desktop" hidden>
+          <p>No terminal needed — everything happens inside the Claude app, in the <strong>Code</strong> tab.</p>
+          <ol class="plain-steps">
+            <li><strong>Pick a project folder</strong> in the dropdown next to the prompt box (or let <span class="mono" style="font-size:.88em">/awaken</span> create one for you later).</li>
+            <li><strong>Duplicate the Seed</strong> into your Notion workspace using the button in Step 1 above.</li>
+            <li><strong>Connect Notion:</strong> click the <strong>+</strong> next to the prompt box → <strong>Connectors</strong> → <strong>Notion</strong>, and sign in. Grant access to the workspace with your Seed copy.</li>
+            <li><strong>Install the player:</strong> click the <strong>+</strong> again → <strong>Plugins</strong>, add the marketplace <span class="mono" style="font-size:.88em">TechSecWhisperer/ars-infinita-notion</span>, then install <strong>the-system-player</strong>.</li>
+          </ol>
+          <div class="codeblock">
+            <div class="cb-head"><span>Marketplace name — copy &amp; paste</span><button class="copy-btn" type="button" data-copy="TechSecWhisperer/ars-infinita-notion">Copy</button></div>
+            <pre>TechSecWhisperer/ars-infinita-notion</pre>
+          </div>
+        </div>
+
+        <div class="host-panel" data-panel="codex" hidden>
+          <p>Codex installs from the project's own marketplace. Pick a release tag from the <a href="https://github.com/TechSecWhisperer/ars-infinita-notion/releases" target="_blank" rel="noopener">GitHub Releases</a> page and swap it in below. Duplicate the Seed and open your project folder first.</p>
+          <div class="codeblock">
+            <div class="cb-head"><span>1 · Add the marketplace &amp; player</span><button class="copy-btn" type="button" data-copy="codex plugin marketplace add TechSecWhisperer/ars-infinita-notion --ref <release-tag>
+codex plugin add the-system-player@ars-infinita-notion">Copy both</button></div>
+            <pre>codex plugin marketplace add TechSecWhisperer/ars-infinita-notion --ref &lt;release-tag&gt;
+codex plugin add the-system-player@ars-infinita-notion</pre>
+          </div>
+          <div class="codeblock">
+            <div class="cb-head"><span>2 · Connect Notion</span><button class="copy-btn" type="button" data-copy="codex mcp add notion --url https://mcp.notion.com/mcp
+codex mcp list">Copy both</button></div>
+            <pre>codex mcp add notion --url https://mcp.notion.com/mcp
+codex mcp list</pre>
+          </div>
+          <p>Complete the browser sign-in, start a fresh session, and check the plugin with <span class="mono" style="font-size:.88em">codex plugin list</span>.</p>
+        </div>
+
+        <div class="host-panel" data-panel="npx" hidden>
+          <p>Using Antigravity, or Codex without the plugin? Install the packaged skills directly — no clone, just Node.js 18+.</p>
+          <div class="codeblock">
+            <div class="cb-head"><span>Install the skills</span><button class="copy-btn" type="button" data-copy="npx @ars-infinita-notion/system-skills install-agy
+npx @ars-infinita-notion/system-skills install-codex">Copy both</button></div>
+            <pre>npx @ars-infinita-notion/system-skills install-agy    <span class="c"># Antigravity</span>
+npx @ars-infinita-notion/system-skills install-codex  <span class="c"># Codex standalone skills</span></pre>
+          </div>
+          <p>Connect Notion's hosted endpoint <span class="mono" style="font-size:.88em">https://mcp.notion.com/mcp</span> in your tool and finish the sign-in, then start a new session so it picks the skills up.</p>
+        </div>
+            </div>
+          </li>
+        </ol>
+
+        <ol class="steps steps-solo" start="4">
+          <li>
+            <span class="num" aria-hidden="true">4</span>
+            <h3>Run <code>/awaken</code></h3>
+            <p>Final step. With the player installed, start a fresh session, check <code>/vitals</code> shows Notion connected, then run the command — the system takes you on board from there.</p>
+            <button class="copy-btn-2 step-awaken" type="button" data-copy="/awaken">Copy /awaken</button>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ============ YOUR DAILY LOOP ============ -->
+      <section class="card public-section" id="page-4" aria-labelledby="get-h">
+        <h2 id="get-h">Your daily loop</h2>
+        <p class="section-sub">27 commands in total — but the game is really these six moves, repeated. Every real action earns XP. XP earns levels. Levels give you the one thing a job hunt almost never does: proof you're getting somewhere.</p>
+
+        <p class="cmd-group-label" id="cmd-essential-label">Start with these six</p>
+        <div class="cmd-list-big" role="group" aria-labelledby="cmd-essential-label">
+          <div class="cmd-item-big"><button class="cmd-chip cmd-chip-big" type="button" data-copy="/quest">/quest</button><span class="cmd-desc-big">Track a job</span></div>
+          <div class="cmd-item-big"><button class="cmd-chip cmd-chip-big" type="button" data-copy="/appraise">/appraise</button><span class="cmd-desc-big">Check your fit</span></div>
+          <div class="cmd-item-big"><button class="cmd-chip cmd-chip-big" type="button" data-copy="/scout">/scout</button><span class="cmd-desc-big">Research a company</span></div>
+          <div class="cmd-item-big"><button class="cmd-chip cmd-chip-big" type="button" data-copy="/forge">/forge</button><span class="cmd-desc-big">Draft your application</span></div>
+          <div class="cmd-item-big"><button class="cmd-chip cmd-chip-big" type="button" data-copy="/grind">/grind</button><span class="cmd-desc-big">Review your pipeline</span></div>
+          <div class="cmd-item-big"><button class="cmd-chip cmd-chip-big" type="button" data-copy="/recruit">/recruit</button><span class="cmd-desc-big">Log a contact</span></div>
+        </div>
+
+        <p class="cmd-group-label" id="cmd-rest-label">The other 21</p>
+        <div class="cmd-list-small" role="group" aria-labelledby="cmd-rest-label">
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/awaken">/awaken</button><span class="cmd-desc-small">Start here</span></div>
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/intake">/intake</button><span class="cmd-desc-small">Add your details</span></div>
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/vitals">/vitals</button><span class="cmd-desc-small">Check connection</span></div>
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/doctor">/doctor</button><span class="cmd-desc-small">Fix problems</span></div>
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/patch">/patch</button><span class="cmd-desc-small">Apply an update</span></div>
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/theme">/theme</button><span class="cmd-desc-small">Change the look</span></div>
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/raid">/raid</button><span class="cmd-desc-small">Batch apply</span></div>
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/engage">/engage</button><span class="cmd-desc-small">Follow up</span></div>
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/report">/report</button><span class="cmd-desc-small">See progress</span></div>
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/respawn">/respawn</button><span class="cmd-desc-small">Restart a quest</span></div>
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/armor">/armor</button><span class="cmd-desc-small">Interview prep</span></div>
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/ghost">/ghost</button><span class="cmd-desc-small">Chase a no-reply</span></div>
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/log">/log</button><span class="cmd-desc-small">Record activity</span></div>
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/gather">/gather</button><span class="cmd-desc-small">Gather jobs</span></div>
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/touch">/touch</button><span class="cmd-desc-small">Reach out</span></div>
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/party">/party</button><span class="cmd-desc-small">Your network</span></div>
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/mercy">/mercy</button><span class="cmd-desc-small">Take a break</span></div>
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/status">/status</button><span class="cmd-desc-small">Where you stand</span></div>
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/levelup">/levelup</button><span class="cmd-desc-small">See your level</span></div>
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/browse">/browse</button><span class="cmd-desc-small">Browse jobs</span></div>
+          <div class="cmd-item-small"><button class="cmd-chip cmd-chip-small" type="button" data-copy="/petition">/petition</button><span class="cmd-desc-small">Ask for help</span></div>
+        </div>
+
+        <p class="cmd-note">Tap any command to copy it. Every real action earns XP, and XP levels you up.</p>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section class="card public-section" id="page-5" aria-labelledby="faq-h">
+        <h2 id="faq-h">Quick answers</h2>
+        <details>
+          <summary>Do I need a GitHub account?</summary>
+          <div class="ans"><p>No. You need a Notion account (the free plan is enough) and an AI agent like Claude or Codex. GitHub only hosts the project — you'd visit it to read the full guide, report a bug, or leave a star if you liked it. None of that is required to play.</p></div>
+        </details>
+        <details>
+          <summary>Is it free?</summary>
+          <div class="ans"><p>The Notion Seed template is free, Notion's free plan is enough, and the project itself is open source under the MIT licence. Your AI agent is the only piece with its own pricing — check your host's current plans, and note that scheduled routines (like an automatic morning briefing) depend on your plan and host. Without them, everything still works; you just ask for your briefing yourself.</p></div>
+        </details>
+        <details>
+          <summary>What do I need before I start?</summary>
+          <div class="ans"><p>A Notion account, one of the supported AI hosts (Claude Code, the Claude app, Codex, or Antigravity via the npx route), and Node.js 18+ only if you use the npx route. Then it's: duplicate the Seed, connect Notion, install, run <span class="mono" style="font-size:.9em">/awaken</span>.</p></div>
+        </details>
+        <details>
+          <summary>Is my job hunt private?</summary>
+          <div class="ans"><p>Your Notion workspace is the source of truth — your quests, XP and history live in your own workspace, and the plugin doesn't send applications or messages on your behalf. When you ask your agent to appraise a role or draft materials, that content is processed by your AI provider, so check their data-handling terms. Optional party features share only the game stats you switch on.</p></div>
+        </details>
+        <details>
+          <summary>It's beta — what does that mean?</summary>
+          <div class="ans"><p>It's live and playable end-to-end today, and it's young (v2.x), so expect the odd rough edge. Nothing you earn is ever re-scored: new mechanics never rewrite your history. Found a bug? File it as a public GitHub issue — just keep personal job-search details out of it.</p></div>
+        </details>
+        <details>
+          <summary>Who can see my Notion job board?</summary>
+          <div class="ans"><p>Only you. Your board lives in your own Notion workspace, private to your account — nobody else can see it unless you choose to share it. And unlike an Excel file you could delete or lose, it stays in your workspace, so you can come back months or years later and it's still there.</p></div>
+        </details>
+      </section>
+
+      <!-- ============ FINAL CTA ============ -->
+      <section class="card final public-section" id="page-6" aria-labelledby="final-h">
+        <h2 id="final-h">Your next application could be a Quest.</h2>
+        <p>Four steps: duplicate the free Seed, connect Notion to your agent, install the player, then run <span class="mono" style="font-size:.92em">/awaken</span> — and your board finally shows your job hunt moving.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://www.notion.so/3a356d8e806b8196855aeb97d1b0a630" target="_blank" rel="noopener">Duplicate the free Notion Seed</a>
+          <a class="btn btn-ghost" href="https://github.com/TechSecWhisperer/ars-infinita-notion" target="_blank" rel="noopener">★ Star it on GitHub <small>if it earned it</small></a>
+        </div>
+      </section>
+
+      <footer class="public-section">
+        <nav aria-label="Project links">
+          <a href="https://github.com/TechSecWhisperer/ars-infinita-notion" target="_blank" rel="noopener">GitHub repo</a>
+          <a href="https://github.com/TechSecWhisperer/ars-infinita-notion/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://www.npmjs.com/package/@ars-infinita-notion/system-skills" target="_blank" rel="noopener">npm package</a>
+          <a href="https://github.com/TechSecWhisperer/ars-infinita-notion/issues/new" target="_blank" rel="noopener">Report a bug</a>
+          <a href="https://www.notion.so/3a356d8e806b8196855aeb97d1b0a630" target="_blank" rel="noopener">Notion Seed</a>
+        </nav>
+        <p>Ars Infinita Notion (A.I.N) — an Ars Infinita project. Open source, MIT licence. You are the Player. Notion is the world. The agent is the System.</p>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function(){
+        "use strict";
+        var $ = function(s, c){ return (c||document).querySelector(s); };
+        var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- Toast ---------- */
+        var toast = $("#toast"), toastTimer = null;
+        function showToast(msg){
+          toast.textContent = msg;
+          toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2600);
+        }
+
+        /* ---------- Copy helper ---------- */
+        function copyText(text, btn, doneLabel){
+          function done(){
+            countEvent("copy");
+            if(btn){
+              var old = btn.textContent;
+              btn.textContent = doneLabel || "Copied ✓";
+              btn.classList.add("done");
+              setTimeout(function(){ btn.textContent = old; btn.classList.remove("done"); }, 2000);
+            }
+            showToast("Copied — paste it where your agent lives.");
+          }
+          if(navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+          } else { fallback(); }
+          function fallback(){
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly","");
+            ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+            document.body.removeChild(ta);
+            if(ok){ done(); } else { showToast("Copy didn't work here — long-press the text to copy it manually."); }
+          }
+        }
+        $$("[data-copy]").forEach(function(btn){
+          btn.addEventListener("click", function(){ copyText(btn.getAttribute("data-copy"), btn); });
+        });
+
+        /* Tracking removed for the public site — copy/demo events are no-ops. */
+        function countEvent(){}
+
+        /* ---------- Demo film (Page 2 video) ---------- */
+        var demoVideo = $("#demo-video");
+        var demoCounted = false;
+        if(demoVideo){
+          demoVideo.addEventListener("play", function(){
+            if(!demoCounted){ demoCounted = true; countEvent("demo"); }
+          });
+        }
+
+        /* ---------- Host tabs ---------- */
+        $$(".host-tab").forEach(function(tab){
+          tab.addEventListener("click", function(){
+            $$(".host-tab").forEach(function(t){ t.setAttribute("aria-selected","false"); });
+            tab.setAttribute("aria-selected","true");
+            var key = tab.getAttribute("data-host");
+            $$(".host-panel").forEach(function(p){ p.hidden = p.getAttribute("data-panel") !== key; });
+          });
+        });
+
+      })();
+    </script>
+  </body>
+</html>
