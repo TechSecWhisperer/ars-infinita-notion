@@ -7,8 +7,8 @@ These notes are for anyone, person or coding agent, working on the website.
 
 ## Scope
 
-- Work only inside `site/`. The one exception is the Pages workflow, `.github/workflows/pages.yml`, which
-  builds and deploys this folder.
+- Work only inside `site/`. The Pages workflow, `.github/workflows/pages.yml`, builds and deploys this
+  folder. The maintainer owns it: if it needs a change, describe the change in your PR or in an issue.
 - Don't change anything else in the repository: `packages/`, `plugins/`, `tools/`, `tests/`, `docs/`,
   release files, or other workflows. If the website needs a change somewhere else, open an issue that
   describes it instead.
@@ -65,11 +65,12 @@ isn't the end of the task. Keep watching it:
 - **Accurate.** Describe only what the released product does. Feature names and wording must match the
   player guides in `docs/`.
 
-## Pages workflow (to add with the first site PR)
+## Pages workflow
 
-`.github/workflows/pages.yml` should:
+`.github/workflows/pages.yml` is already in place:
 
-- on pull requests that touch `site/**`: build only (no deploy), so the build is checked before merge;
-- on push to `main` touching `site/**`, and on `workflow_dispatch`: build, then deploy with
-  `actions/upload-pages-artifact` and `actions/deploy-pages` to the `github-pages` environment;
-- grant only `contents: read` by default, plus `pages: write` and `id-token: write` on the deploy job.
+- on pull requests that touch `site/**`, it checks the build only, with no deploy;
+- on push to `main` touching `site/**`, and on manual dispatch, it deploys `site/` as-is to GitHub Pages.
+
+It publishes the folder exactly as committed. Nothing deploys until `site/index.html` exists. If you add a static site
+generator, the workflow needs a build step first: ask for it in your PR rather than editing the workflow.
