@@ -476,6 +476,16 @@ def backend_digest_hits(text, vocabulary=None):
 # digest comparison above already reports the sealed ones.
 NOTION_ID_EXEMPT_NAMES = {".mcp.json"}
 
+# Public Notion pages, allowed by VALUE wherever they appear. Each entry is the
+# SHA-256 of one normalised ID (see _id_digest), with the page it names. Only
+# that exact ID is exempt: any other ID on the same line still blocks. This
+# replaces path:line allowlist entries, which broke whenever a page moved.
+PUBLIC_NOTION_ID_HASHES = {
+    # The public A.I.N Notion Seed template: the page players duplicate in
+    # the install steps (README, MAINTAINERS, the site's landing page).
+    "4c9c83d98832b9a656e076d49e63d8bd2b01b02141bcc97a9b352a8b9740ec7d",
+}
+
 
 def notion_uuid_hits(text, path=None):
     """Flag every 32-hex Notion-ID-shaped token that is not a sealed ID.
@@ -488,7 +498,8 @@ def notion_uuid_hits(text, path=None):
     lines = text.splitlines()
     hits = []
     for match in NOTION_ID_CANDIDATE.finditer(text):
-        if _id_digest(match.group(0)) in SEALED_ADMIN_PAGE_ID_HASHES:
+        digest = _id_digest(match.group(0))
+        if digest in SEALED_ADMIN_PAGE_ID_HASHES or digest in PUBLIC_NOTION_ID_HASHES:
             continue
         line_no = text.count("\n", 0, match.start()) + 1
         line_text = lines[line_no - 1] if 0 < line_no <= len(lines) else ""
