@@ -41,13 +41,9 @@
 # is the one public Notion page the install steps deliberately link to.
 # Entries are keyed by line number; if the line moves, the entry must move too.
 
-# The public A.I.N Notion Seed template — the page players duplicate. Linking
-# it is the setup step itself; it is not an admin page.
-MAINTAINERS.md:134  # public Seed template link, player-facing by design
-README.md:78  # public Seed template link in the install steps
-README.md:96  # public Seed template link in the install steps
-README.md:111  # public Seed template link in the install steps
-README.md:151  # public Seed template link in the install steps
+# The public A.I.N Notion Seed template is no longer listed here by line: it is
+# allowed by value in tools/leak_check.py (PUBLIC_NOTION_ID_HASHES), so moving or
+# adding a link to it on any page needs no entry.
 
 # Not Notion IDs at all: a truncated SHA-256 and a synthetic test nonce.
 packages/system-skills/test/checks.mjs:269  # truncated sha256 pin of marketplace.json authored fields

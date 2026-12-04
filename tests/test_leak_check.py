@@ -206,5 +206,32 @@ class WholeRepository(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout)
 
 
+class PublicNotionIdsByValue(unittest.TestCase):
+    """A public page is allowed by its value on any line; nothing else is."""
+
+    def setUp(self):
+        self._saved = set(leak_check.PUBLIC_NOTION_ID_HASHES)
+        leak_check.PUBLIC_NOTION_ID_HASHES.clear()
+        leak_check.PUBLIC_NOTION_ID_HASHES.add(hashlib.sha256(NOTION_ID.encode()).hexdigest())
+
+    def tearDown(self):
+        leak_check.PUBLIC_NOTION_ID_HASHES.clear()
+        leak_check.PUBLIC_NOTION_ID_HASHES.update(self._saved)
+
+    def test_public_id_passes_on_any_line_dashed_or_not(self):
+        for text in (f"Duplicate https://example.notion.site/Seed-{NOTION_ID}",
+                     f"\n\n\nmoved down: {NOTION_ID_DASHED}"):
+            self.assertEqual(leak_check.notion_uuid_hits(text), [], text)
+
+    def test_another_id_on_the_same_line_still_blocks(self):
+        other = "9f8e7d6c" "5b4a4392" "8170ffee" "ddccbbaa"
+        hits = leak_check.notion_uuid_hits(f"{NOTION_ID} and {other}")
+        self.assertEqual([h[0] for h in hits], ["backend-notion-uuid"])
+
+    def test_entries_are_digests_not_raw_ids(self):
+        for entry in self._saved:
+            self.assertRegex(entry, HEX64)
+
+
 if __name__ == "__main__":
     unittest.main()
