@@ -34,6 +34,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { checkFeedHeadNotes } from './release_notes_rules.mjs';
 import {
   PKG_ROOT,
   REPO_ROOT,
@@ -366,6 +367,16 @@ async function main() {
     console.log('BLOCKED delivery-freshness-gate');
     console.log('  self-test failed — the gate cannot discriminate, so its verdict means nothing');
     process.exit(BLOCKED);
+  }
+
+  // The newest release note must already have the shape a release needs. It is checked here, in the
+  // pull request, because a note that is refused after the merge leaves a version with no release.
+  const notes = checkFeedHeadNotes(JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'feed.json'), 'utf8')));
+  if (notes.state !== 'PASS') {
+    console.log('FAIL delivery-freshness-gate');
+    console.log(`  the release note for v${notes.version} in feed.json does not meet the release-note rules: ${notes.reasons.join(', ')}`);
+    console.log('  Fix the title and player_facing_summary of the newest feed entry (tools/release_notes_rules.mjs lists the rules).');
+    process.exit(FAIL);
   }
 
   const depth = deepenIfShallow();
