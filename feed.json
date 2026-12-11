@@ -1,7 +1,7 @@
 {
-  "mechanics_version": "2.0.25",
-  "head": "2.0.25",
-  "generated": "2026-11-21",
+  "mechanics_version": "2.0.26",
+  "head": "2.0.26",
+  "generated": "2026-12-11",
   "source": "The System — Nexus Patch Feed",
   "patches": [
     {
@@ -318,6 +318,15 @@
       "min_level": 0,
       "title": "v2.0.25 — Drafts for your routine messages",
       "player_facing_summary": "The System can now draft routine messages for you in the tone you prefer (warm, direct, playful or formal). Drafts are saved in your own System folder for you to read and edit. Nothing is ever sent for you. No XP, progression, or player data changes."
+    },
+    {
+      "version": "2.0.26",
+      "date": "2026-12-11",
+      "type": "Patch",
+      "applies_to": "Forward-only",
+      "min_level": 0,
+      "title": "v2.0.26 — Interview prep now waits until an employer replies",
+      "player_facing_summary": "Interview prep now waits until an employer replies. After you applied, The System could set \"Build STAR stories via /intake\" as your next action, due in three business days, and warn that you applied without talking points ready. That contradicted its own rule: before anyone has replied, a quest gets no deadlines and no overdue pressure. Now `/appraise` and `/engage` mention missing STAR stories only as information while a quest is Saved or Applied, and your next action after applying is \"Wait for a response\" with no due date. When `/report` first moves a quest to Recruiter Screen, it sets a prep next action and offers `/raid` and a focused `/intake` session to build the stories for that role. It never makes that offer for a rejection, a closed quest or a withdrawal. If an earlier version set a STAR-story next action on a quest you have only applied to, you can change it to \"Wait for a response\". No XP, progression or player data changes."
     }
   ],
   "commands_count": 27,
