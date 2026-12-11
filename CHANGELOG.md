@@ -6,6 +6,12 @@ Version numbers here are the **plugin version** — set in `plugins/the-system-p
 
 **What each digit means** (from v2.0.0): the **major** is a release line — Alpha was 1.x, Beta is 2.x — and also moves when an existing install must be re-run to keep working. The **minor** is a change to the game's rules: XP values, level thresholds, badge criteria, unlocks, new commands. The **patch** is everything else that reaches you — fixes, copy, delivery. A major here is a phase marker first, not a promise that something broke.
 
+## v2.0.26 — 2026-12-11
+
+**Interview prep now waits until an employer replies.** After you applied, The System could set "Build STAR stories via /intake" as your next action, due in three business days, and warn that you applied without talking points ready. That contradicted its own rule: before anyone has replied, a quest gets no deadlines and no overdue pressure. Now `/appraise` and `/engage` mention missing STAR stories only as information while a quest is Saved or Applied, and your next action after applying is "Wait for a response" with no due date. When `/report` moves a quest to Recruiter Screen, it sets a prep next action and offers `/raid` and a focused `/intake` session to build the stories for that role. If an earlier version set a STAR-story next action on a quest you have only applied to, you can change it to "Wait for a response". No XP, progression or player data changes.
+
+Also in this release: the project's public website and its contributor guide. No change to the game.
+
 ## v2.0.25 — 2026-11-21
 
 **The System can draft your routine messages.** Pick a tone (warm, direct, playful or formal) and The System writes a draft. Drafts are saved in your own System folder (`~/.the-system/routine-drafts`, or the folder named by `SYSTEM_DRAFTS_DIR`). Read and edit them before you use them. Nothing is ever sent for you. No XP, progression, or player data changes.
