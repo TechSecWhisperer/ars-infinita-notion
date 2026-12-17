@@ -8,7 +8,7 @@ Version numbers here are the **plugin version** — set in `plugins/the-system-p
 
 ## v2.0.27 — 2026-12-17
 
-**Updates to the appraise and report skills.** This release changes 2 files. XP, progression and player data impact: to be confirmed before release.
+**Clearer /appraise and /report.** `/appraise` reads your Status Window and Stat Sheet before it scores, and if a posting won't open it asks you to paste the job description instead of guessing. `/report` is for replies you receive: a message you sent goes to `/log` and never changes a quest's stage. No XP, progression, or player data changes.
 
 ## v2.0.26 — 2026-12-11
 

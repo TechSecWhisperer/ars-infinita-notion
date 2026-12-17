@@ -334,8 +334,8 @@
       "type": "Patch",
       "applies_to": "Forward-only",
       "min_level": 0,
-      "title": "v2.0.27 — Updates to the appraise and report skills",
-      "player_facing_summary": "Updates to the appraise and report skills. This release changes 2 files. XP, progression and player data impact: to be confirmed before release."
+      "title": "v2.0.27 — Clearer /appraise and /report",
+      "player_facing_summary": "`/appraise` reads your Status Window and Stat Sheet before it scores, and if a posting won't open it asks you to paste the job description instead of guessing. `/report` is for replies you receive: a message you sent goes to `/log` and never changes a quest's stage. No XP, progression, or player data changes."
     }
   ],
   "commands_count": 27,
