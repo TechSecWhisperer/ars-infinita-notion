@@ -5,6 +5,9 @@ description: Runs a fit-score and gap analysis for a job on the player's Quest B
 
 Read the shared boot card `${CLAUDE_SKILL_DIR}/../../references/boot-card.md` first for IDs, query mechanics, and hard rules. This command wants careful reasoning (boot card rule 7) — don't rush a shallow score.
 
+## Read the profile first, then score
+Match the URL to a Quest Board entry, read the Status Window and Stat Sheet, then write an N/10 fit score with one line per gap and the Stat Sheet talking points. If Gate Intel is incomplete, suggest /scout instead of stopping early.
+
 ## What /appraise does
 Fit score (1–10) + honest gap analysis, written to the Stat Sheet and a new 🗒 Agent Notes entry — plus talking points and triggering /scout if the company hasn't been researched yet.
 
@@ -26,3 +29,6 @@ Fit score (1–10) + honest gap analysis, written to the Stat Sheet and a new �
 7. **Trigger /scout** if the linked Gate Intel company's `Research Status` isn't `Complete` — either run it now (if you have the room to) or tell the player you'd recommend it next.
 
 8. **Report back**: the fit score, one line on why, the single biggest gap, and a link to the full note. In Desktop App GUI sessions, enrich with an interactive visual fit-gap chart (HTML/SVG matrix in Claude Desktop, Mermaid diagram in Antigravity IDE). In Terminal CLIs, strictly render a clean ASCII comparison table (never raw HTML) per Multi-Runtime Visual Affordances in the boot card.
+
+## When the posting won't open
+If the posting can't be read (a script-rendered page, a login wall, or no browser in the session), don't offer technical workarounds, and don't describe or score a page you haven't read. Say so in one line, ask the player to paste the job description text (the /browse fallback), and give no fit score until you have it.
