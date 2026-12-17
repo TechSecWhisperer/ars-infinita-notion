@@ -1,0 +1,85 @@
+{
+  "description": "Paths whose changes can alter XP, levels, badges, streaks, game rules or the player's game data. A release that touches none of them may say: No XP, progression, or player data changes. A release that touches any of them needs that line confirmed before it ships. Each prefix matches a file or everything under a folder.",
+  "paths": [
+    {
+      "prefix": "plugins/the-system-player/references/boot-card.md",
+      "why": "Holds the XP table and the hard game rules every command reads first."
+    },
+    {
+      "prefix": "plugins/the-system-player/references/home-check.md",
+      "why": "Decides when XP-earning play and level advancement halt."
+    },
+    {
+      "prefix": "plugins/the-system-player/skills/awaken/",
+      "why": "The Level-0 questline: awards setup XP, sets the starting level, and defines the workspace databases (XP Ledger, Player Card, Achievements, Kernel)."
+    },
+    {
+      "prefix": "plugins/the-system-player/skills/engage/SKILL.md",
+      "why": "Awards XP for a submitted application."
+    },
+    {
+      "prefix": "plugins/the-system-player/skills/forge/SKILL.md",
+      "why": "Awards the cover-letter roulette XP and its weekly cadence."
+    },
+    {
+      "prefix": "plugins/the-system-player/skills/intake/SKILL.md",
+      "why": "Awards intake XP and writes the Status Window profile."
+    },
+    {
+      "prefix": "plugins/the-system-player/skills/log/SKILL.md",
+      "why": "Awards on-time follow-up XP."
+    },
+    {
+      "prefix": "plugins/the-system-player/skills/quest/SKILL.md",
+      "why": "Awards XP for a tracked quest and reports level-ups."
+    },
+    {
+      "prefix": "plugins/the-system-player/skills/recruit/SKILL.md",
+      "why": "Awards XP per new contact and per event."
+    },
+    {
+      "prefix": "plugins/the-system-player/skills/report/SKILL.md",
+      "why": "Moves quest stages that interview XP is granted from."
+    },
+    {
+      "prefix": "plugins/the-system-player/skills/respawn/SKILL.md",
+      "why": "Defines what a successful revival earns."
+    },
+    {
+      "prefix": "plugins/the-system-player/skills/levelup/SKILL.md",
+      "why": "The weekly review ritual that logs progression."
+    },
+    {
+      "prefix": "plugins/the-system-player/skills/mercy/SKILL.md",
+      "why": "The penalty-free cancellation rule and its monthly limit."
+    },
+    {
+      "prefix": "plugins/the-system-player/skills/patch/SKILL.md",
+      "why": "Writes standing rules into the player's System Log."
+    },
+    {
+      "prefix": "plugins/the-system-player/skills/party/SKILL.md",
+      "why": "Recomputes level, XP, streak and badges from the XP Ledger and shares them on the Party Board."
+    },
+    {
+      "prefix": "plugins/the-system-player/skills/doctor/SKILL.md",
+      "why": "Reconciles the Player Card against the XP Ledger and repairs it."
+    },
+    {
+      "prefix": "plugins/the-system-player/skills/status/SKILL.md",
+      "why": "How level, XP, streak, debuffs and unlocks are read and shown."
+    },
+    {
+      "prefix": "packages/system-skills/lib/visualization-adapter.mjs",
+      "why": "Renders the XP, level and streak display."
+    },
+    {
+      "prefix": "docs/PLAYERS-GUIDE.md",
+      "why": "The player-facing explanation of XP, levels, streaks and the no-rescore promise."
+    },
+    {
+      "prefix": "feed.json",
+      "why": "The Patch Feed: the mechanics version and the patches players apply."
+    }
+  ]
+}
