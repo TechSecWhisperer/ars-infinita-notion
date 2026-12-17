@@ -1,9 +1,12 @@
 ---
 name: report
-description: Logs an inbound reply on a tracked job application — updates the Quest Board stage and activity clock, archives the message, and sets the next action. Use when the player says "they replied", "I heard back from X", "got an email about the Y role", "moved to next round", or "/report".
+description: Logs an inbound reply on a tracked job application — updates the Quest Board stage and activity clock, archives the message, and sets the next action. Use when the player says "they replied", "I heard back from X", "got an email about the Y role", "moved to next round", or "/report". Not for a message the player sent: that goes to /log.
 ---
 
 Read the shared boot card `${CLAUDE_SKILL_DIR}/../../references/boot-card.md` first for IDs, query mechanics, and hard rules.
+
+## Inbound only: a message the player sent goes to /log
+If the message is one the player sent, say in one line that it is outbound, then run /log to archive it in the Battle Log. Don't hedge, and never change `Stage` for a sent message. If the message mixes both, log the sent part with /log and report the reply.
 
 ## What /report does
 Logs the message to the Battle Log, updates `Last Activity`, moves `Stage` if the reply implies a stage change, and sets `Next Action`. No fixed XP line in the Game Rules table for this one — don't invent XP for it (boot card rule 5); the XP comes from later, more specific commands (/engage, or a stage-completion action).
