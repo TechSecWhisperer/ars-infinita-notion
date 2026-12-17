@@ -5,6 +5,9 @@ description: Runs a fit-score and gap analysis for a job on the player's Quest B
 
 Read the shared boot card `${CLAUDE_SKILL_DIR}/../../references/boot-card.md` first for IDs, query mechanics, and hard rules. This command wants careful reasoning (boot card rule 7) — don't rush a shallow score.
 
+## Read the profile first, then score
+Match the URL to a Quest Board entry, read the Status Window and Stat Sheet, then write an N/10 fit score with one line per gap and the Stat Sheet talking points. If Gate Intel is incomplete, suggest /scout instead of stopping early.
+
 ## What /appraise does
 Fit score (1–10) + honest gap analysis, written to the Stat Sheet and a new 🗒 Agent Notes entry — plus talking points and triggering /scout if the company hasn't been researched yet.
 
