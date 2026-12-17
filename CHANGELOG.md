@@ -6,6 +6,10 @@ Version numbers here are the **plugin version** — set in `plugins/the-system-p
 
 **What each digit means** (from v2.0.0): the **major** is a release line — Alpha was 1.x, Beta is 2.x — and also moves when an existing install must be re-run to keep working. The **minor** is a change to the game's rules: XP values, level thresholds, badge criteria, unlocks, new commands. The **patch** is everything else that reaches you — fixes, copy, delivery. A major here is a phase marker first, not a promise that something broke.
 
+## v2.0.27 — 2026-12-17
+
+**Updates to the appraise and report skills.** This release changes 2 files. XP, progression and player data impact: to be confirmed before release.
+
 ## v2.0.26 — 2026-12-11
 
 **Interview prep now waits until an employer replies.** While a quest is Saved or Applied, your next action is "Wait for a response" with no due date. When `/report` first moves a quest to Recruiter Screen, it sets a prep next action and offers `/raid` and an `/intake` session, never after a rejection, a closed quest or a withdrawal. If an earlier version set a STAR-story next action on an applied quest, change it to "Wait for a response". No XP, progression, or player data changes.

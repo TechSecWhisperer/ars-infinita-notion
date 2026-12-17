@@ -1,7 +1,7 @@
 {
-  "mechanics_version": "2.0.26",
-  "head": "2.0.26",
-  "generated": "2026-12-11",
+  "mechanics_version": "2.0.27",
+  "head": "2.0.27",
+  "generated": "2026-12-17",
   "source": "The System — Nexus Patch Feed",
   "patches": [
     {
@@ -327,6 +327,15 @@
       "min_level": 0,
       "title": "v2.0.26 — Interview prep now waits until an employer replies",
       "player_facing_summary": "Interview prep now waits until an employer replies: while a quest is Saved or Applied, your next action is \"Wait for a response\" with no due date. When `/report` first moves a quest to Recruiter Screen, it sets a prep next action and offers `/raid` and an `/intake` session, never after a rejection, a closed quest or a withdrawal. If an earlier version set a STAR-story next action on an applied quest, change it to \"Wait for a response\". No XP, progression, or player data changes."
+    },
+    {
+      "version": "2.0.27",
+      "date": "2026-12-17",
+      "type": "Patch",
+      "applies_to": "Forward-only",
+      "min_level": 0,
+      "title": "v2.0.27 — Updates to the appraise and report skills",
+      "player_facing_summary": "Updates to the appraise and report skills. This release changes 2 files. XP, progression and player data impact: to be confirmed before release."
     }
   ],
   "commands_count": 27,
