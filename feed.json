@@ -1,6 +1,6 @@
 {
-  "mechanics_version": "2.0.27",
-  "head": "2.0.27",
+  "mechanics_version": "2.0.28",
+  "head": "2.0.28",
   "generated": "2026-12-17",
   "source": "The System — Nexus Patch Feed",
   "patches": [
@@ -336,6 +336,15 @@
       "min_level": 0,
       "title": "v2.0.27 — Clearer /appraise and /report",
       "player_facing_summary": "`/appraise` reads your Status Window and Stat Sheet before it scores, and if a posting won't open it asks you to paste the job description instead of guessing. `/report` is for replies you receive: a message you sent goes to `/log` and never changes a quest's stage. No XP, progression, or player data changes."
+    },
+    {
+      "version": "2.0.28",
+      "date": "2026-12-17",
+      "type": "Patch",
+      "applies_to": "Forward-only",
+      "min_level": 0,
+      "title": "v2.0.28 — /report loads again",
+      "player_facing_summary": "/report loads again. The /report skill's header was malformed in v2.0.27, so some apps could fail to load it. No XP, progression, or player data changes."
     }
   ],
   "commands_count": 27,
