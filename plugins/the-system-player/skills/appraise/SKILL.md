@@ -8,6 +8,12 @@ Read the shared boot card `${CLAUDE_SKILL_DIR}/../../references/boot-card.md` fi
 ## Read the profile first, then score
 Match the URL to a Quest Board entry, read the Status Window and Stat Sheet, then write an N/10 fit score with one line per gap and the Stat Sheet talking points. If Gate Intel is incomplete, suggest /scout instead of stopping early.
 
+### Evidence rules for the fit read
+- Read the whole Status Window, Story Bank and Stat Sheet before giving any fit score. Don't score from a partial read.
+- Lead with the strongest true evidence (strengths) before gaps, then list the gaps.
+- Report leadership that isn't people management (led projects, account ownership, hiring panels, mentoring) in a separate non-reporting leadership category. Don't merge it into direct-report management.
+- Never claim a reporting line, team size or outcome the profile doesn't state. If the profile has no direct reports, say so plainly and don't invent any.
+
 ## What /appraise does
 Fit score (1–10) + honest gap analysis, written to the Stat Sheet and a new 🗒 Agent Notes entry — plus talking points and triggering /scout if the company hasn't been researched yet.
 
