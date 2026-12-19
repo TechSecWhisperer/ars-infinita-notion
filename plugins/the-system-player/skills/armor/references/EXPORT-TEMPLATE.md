@@ -54,6 +54,16 @@ first block next to the layout id, so the next export reproduces the
   headers/footers carrying content — the ATS rules in `RESUME-LIBRARY.md`
   outrank any visual preference.
 
+## Earlier roles and titles
+
+- Read the Experience Ledger in the Status Window before filling any title
+  field, including the ATS title field. The ledger is the only source of a
+  title.
+- List each earlier role as its own entry, with the exact ledger title for
+  that role. Never merge several earlier roles under one grouped title.
+- Never compose, paraphrase or invent a title. If the ledger has no title for
+  a role, ask the player instead of writing one.
+
 ## Colour
 
 Default is monochrome: black text, neutral-grey rules. If the player wants an
