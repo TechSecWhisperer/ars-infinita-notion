@@ -134,7 +134,7 @@ Degrade out loud, never silently:
 - Tell the player plainly, in one short line: their daily rhythm is manual here — open the app each weekday morning and say "run my daily briefing."
 - Log an Open Question in the player's System Log (Type: Open Question, Area: Agent Behaviour) noting that scheduled-task setup was skipped on this surface, so a later `/doctor` run on a capable surface can revisit it.
 
-**LinkedIn visibility (briefing and `/levelup`).** Once a week, the Daily Quest Briefing or the Friday `/levelup` includes a weekly read-only LinkedIn snapshot compared with the baseline note, naming likely causes from the change log. The first review is 2026-12-28. Close it with one next-lever question. This reads only: it creates no new scheduler or trigger and rides the existing briefing and review.
+**LinkedIn visibility (briefing and `/levelup`).** Once a week, the Daily Quest Briefing or the Friday `/levelup` includes a weekly read-only LinkedIn snapshot compared with the player's own baseline, naming likely causes from the profile changes logged since. The baseline is the player's first snapshot, logged in the System Log (Type: Session Note, Entry starting `LinkedIn baseline`); with no baseline, take one and compare nothing that week. The first comparison is the first briefing or Friday `/levelup` at least 7 days after the baseline. Close it with one next-lever question. This reads only: it creates no new scheduler or trigger and rides the existing briefing and review.
 
 No XP — this is plumbing, not a milestone. (The Friday `/levelup` review can be scheduled the same way, on request, under the same three rules — this step's mandate is the Daily Quest Briefing specifically.)
 

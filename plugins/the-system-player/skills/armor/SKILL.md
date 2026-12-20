@@ -46,7 +46,7 @@ Resume convention is not universal, and the failure runs both ways: a photo can 
 ## ATS parse lint and parse events
 - **Lint before export.** `/armor` flags known ATS-hostile template traits: multi-column layout, non-standard headings (use the library's section names), and ambiguous date formats (use one unambiguous format, e.g. `Mar 2022`). Report each flag to the player with the fix.
 - **Parse event.** When a player reports, or an ATS shows, a field read wrongly, log one event: ATS vendor, field, parsed value, CV value, probable cause. Report the event to the player in the same turn.
-- **Ledger.** Append each event to the parse ledger and aggregate by ATS vendor, so `/levelup` can surface recurring parse failures per vendor.
+- **Ledger.** Log each event in the System Log (Type: Session Note, Entry starting `ATS parse event`) and aggregate by ATS vendor, so `/levelup` can surface recurring parse failures per vendor.
 
 ## Notes
 - **Reusable base vs tailored:** the Status Window holds the durable profile; each `/armor` produces a role-tailored copy — never overwrite the profile with one role's framing.

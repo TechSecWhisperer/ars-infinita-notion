@@ -111,7 +111,7 @@ Commands differ by what they *need*, surfaced only at invocation — never as a 
 > "This needs agent-browser, which isn't available here. Run it from your desktop, or paste the page text and I'll work from that."
 Detection is real: `/vitals` reports the session's capability profile, and `/browse` probes again at the moment of use.
 
-**LinkedIn profile review.** Reading the live profile is handed to `/browse`; the audit compares titles, dates and certifications against the Status Window ledger. Drafts must fit LinkedIn character limits and carry no internal employer detail. Nothing is written without explicit approval, one section at a time; without a browser, give copy-ready text instead. Log each applied change in the System Log.
+**LinkedIn profile review.** Reading the live profile is handed to `/browse`; the audit compares titles, dates and certifications against the Experience Ledger in the Status Window. Drafts must fit LinkedIn character limits and carry no internal employer detail. Nothing is written without explicit approval, one section at a time; without a browser, give copy-ready text instead. Log each applied change in the System Log.
 
 ### Command Roster & Capabilities
 Every command in The System, its capability tier, and what it does. Agents should reference this table at boot time without needing to load all 28 individual skill files:

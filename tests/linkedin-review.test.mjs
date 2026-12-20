@@ -19,7 +19,7 @@ test('boot card hands live pages to /browse as the single probe point', () => {
 test('LinkedIn review rule covers audit, limits, safety, approval, fallback and logging', () => {
   assert.ok(rule.length > 0, 'rule section present');
   assert.match(rule, /`\/browse`/);
-  assert.match(rule, /titles, dates and certifications against the Status Window ledger/);
+  assert.match(rule, /titles, dates and certifications against the Experience Ledger in the Status Window/);
   assert.match(rule, /character limits/);
   assert.match(rule, /no internal employer detail/);
   assert.match(rule, /explicit approval, one section at a time/);
