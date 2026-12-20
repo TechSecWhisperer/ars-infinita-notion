@@ -1,7 +1,7 @@
 {
-  "mechanics_version": "2.0.28",
-  "head": "2.0.28",
-  "generated": "2026-12-17",
+  "mechanics_version": "2.0.29",
+  "head": "2.0.29",
+  "generated": "2026-12-19",
   "source": "The System — Nexus Patch Feed",
   "patches": [
     {
@@ -345,6 +345,15 @@
       "min_level": 0,
       "title": "v2.0.28 — /report loads again",
       "player_facing_summary": "/report loads again. The /report skill's header was malformed in v2.0.27, so some apps could fail to load it. No XP, progression, or player data changes."
+    },
+    {
+      "version": "2.0.29",
+      "date": "2026-12-19",
+      "type": "Patch",
+      "applies_to": "Forward-only",
+      "min_level": 0,
+      "title": "v2.0.29 — 8 changes to the player plugin",
+      "player_facing_summary": "8 changes to the player plugin. This release: Update references/boot-card.md, tests/linkedin-review.test.mjs; Update skills/appraise/SKILL.md, tests/appraise-leadership-evidence.test.mjs; Update skills/awaken/SKILL.md, tests/levelup-linkedin-visibility.test.mjs; Update skills/armor/references/EXPORT-TEMPLATE.md, tests/armor-earlier-roles.test.mjs; Update tests/armor-parser-safety.test.mjs; and 3 more. No XP, progression, or player data changes."
     }
   ],
   "commands_count": 27,

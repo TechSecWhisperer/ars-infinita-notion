@@ -27,3 +27,10 @@ An interview-style session that builds or updates the Status Window (page `KERNE
 5. **XP**: before logging anything, query the XP Ledger for an existing "Intake completed" row — if one exists, this is an update, not a first completion, so skip the +100 regardless of how the Status Window currently looks (don't re-judge "skeletal vs populated" on every run, trust the ledger). Only log **+100 XP ("Intake completed")** when no such row exists yet. A later single-metric or single-answer bank is worth logging as a smaller, specific action if the Game Rules table (in the boot card) covers it — e.g. a story added to the Skill Inventory = +20, a development action completed on the Stat Sheet = +30, each checked against its own existing-row guard the same way. If nothing in the table fits, don't invent a number — just log the update without XP.
 
 6. **Report back** a short summary of what got banked this session and what's still open for next time.
+
+## Excavating a new experience (mini-session)
+When another skill (armor, forge, or a batch flow) hits an experience with thin or no evidence, it offers a focused `/intake` mini-session on that experience before building anything.
+
+- **Domain question sets.** Pick the set that matches the experience and ask from it, still one question at a time: *delivery* (what shipped, scope, numbers), *people* (team size, stakeholders, conflict), *technical* (stack, constraints, decisions), *impact* (before/after, who benefited). Every question includes a **"not sure"** option; choosing it banks the point as thin and moves on without pressing.
+- **Bank a STAR story.** Write the answers as a STAR story (Situation, Task, Action, Result) in the Skill Inventory with a **strength rating**: strong (specific and defensible with numbers), medium (specific, no numbers), or thin (vague or "not sure" answers).
+- **Batch flows excavate once.** When several applications are built in one batch, run the mini-session once up front for each new experience, then build every application from the banked result. Don't re-ask per application, and regenerate any already-built materials after the bank.
