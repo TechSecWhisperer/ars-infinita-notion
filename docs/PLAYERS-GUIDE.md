@@ -48,6 +48,8 @@ Everything tailored — CVs, cover letters, fit scores — comes from your **Sta
 
 This runs as a real interview: one question at a time, capped at a handful of questions per session, banking each answer immediately so nothing lives only in the chat. You don't have to do it all at once — a focused follow-up ("I have a new metric to add") works the same way as a full rebuild.
 
+When the session is about a story, `/intake` starts with one concrete moment and follows your thread: the scene, what you did, what changed, and the numbers last. Gaps are labelled **Missing**, **Unproven** or **Estimated**, so you always know what a story still needs. Say "park it" to stop at any point; everything you've told it so far stays banked.
+
 ### 5. Forge your materials
 
 Once you've appraised a role and have a profile to draw from:
