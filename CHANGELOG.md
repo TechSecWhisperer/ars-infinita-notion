@@ -6,6 +6,18 @@ Version numbers here are the **plugin version** — set in `plugins/the-system-p
 
 **What each digit means** (from v2.0.0): the **major** is a release line — Alpha was 1.x, Beta is 2.x — and also moves when an existing install must be re-run to keep working. The **minor** is a change to the game's rules: XP values, level thresholds, badge criteria, unlocks, new commands. The **patch** is everything else that reaches you — fixes, copy, delivery. A major here is a phase marker first, not a promise that something broke.
 
+## v2.0.31 — 2026-12-22
+
+**Your applications and rejections now count properly.** The game records both immediately, and a rejection gives the +25 XP that the rules already include. The weekly review shows what was missed, the game checks your own rules before it opens an application form, and story coaching asks one question at a time. XP values and rules are unchanged.
+
+- When you say you applied, the game records it immediately. If a detail is missing, it is marked as unknown.
+- When you report a rejection, the game records it immediately and gives you +25 XP, once for each job.
+- The weekly review shows you applications missing from your Quest Board, and rejection XP that was not recorded.
+- Before the game opens an application form, it checks the rules you set. If you do not want to use that site, it tells you and looks for another way to apply.
+- Story coaching asks one question at a time. Say "Park it" to stop. The game keeps what you told it.
+- Each job shows the job board it came from.
+- If the game cannot save an application to Notion, it tells you and saves it later.
+
 ## v2.0.30 — 2026-12-21
 
 **2 changes to the player plugin.** This release: The /quest skill writes exactly Source: <name>; Update references/boot-card.md, skills/mercy/SKILL.md, tests/system_log_rows.test.mjs. No XP, progression, or player data changes.

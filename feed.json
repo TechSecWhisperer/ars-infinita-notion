@@ -1,7 +1,7 @@
 {
-  "mechanics_version": "2.0.30",
-  "head": "2.0.30",
-  "generated": "2026-12-21",
+  "mechanics_version": "2.0.31",
+  "head": "2.0.31",
+  "generated": "2026-12-22",
   "source": "The System — Nexus Patch Feed",
   "patches": [
     {
@@ -363,6 +363,15 @@
       "min_level": 0,
       "title": "v2.0.30 — 2 changes to the player plugin",
       "player_facing_summary": "2 changes to the player plugin. This release: The /quest skill writes exactly Source: <name>; Update references/boot-card.md, skills/mercy/SKILL.md, tests/system_log_rows.test.mjs. No XP, progression, or player data changes."
+    },
+    {
+      "version": "2.0.31",
+      "date": "2026-12-22",
+      "type": "Patch",
+      "applies_to": "Forward-only",
+      "min_level": 0,
+      "title": "v2.0.31 — Your applications and rejections now count properly",
+      "player_facing_summary": "Your applications and rejections now count properly. The game records both immediately, and a rejection gives the +25 XP that the rules already include. The weekly review shows what was missed, the game checks your own rules before it opens an application form, and story coaching asks one question at a time. XP values and rules are unchanged."
     }
   ],
   "commands_count": 27,
