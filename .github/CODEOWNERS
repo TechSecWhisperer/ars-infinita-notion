@@ -1,3 +1,7 @@
+# Every change to this repository is approved by its owner. The last matching line
+# decides who owns a path, so this line comes first.
+* @TechSecWhisperer
+
 # Identity policy is owner-controlled. Requests may be proposed by anyone, but
 # only TechSecWhisperer can approve changes that make an identity effective.
 /.github/hooks/approved-identities.json @TechSecWhisperer
