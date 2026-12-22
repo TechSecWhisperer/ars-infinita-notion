@@ -9,11 +9,12 @@ Read the shared boot card `${CLAUDE_SKILL_DIR}/../../references/boot-card.md` fi
 If the message is one the player sent, say in one line that it is outbound, then run /log to archive it in the Battle Log. Don't hedge, and never change `Stage` for a sent message. If the message mixes both, log the sent part with /log and report the reply.
 
 ## What /report does
-Logs the message to the Battle Log, updates `Last Activity`, moves `Stage` if the reply implies a stage change, and sets `Next Action`. No fixed XP line in the Game Rules table for this one — don't invent XP for it (boot card rule 5); the XP comes from later, more specific commands (/engage, or a stage-completion action).
+Logs the message to the Battle Log, updates `Last Activity`, moves `Stage` if the reply implies a stage change, and sets `Next Action`. A reply that moves the quest to `Rejected` earns +25 XP once per quest (step 5b). Any other reply has no fixed XP line in the Game Rules table — don't invent XP for it (boot card rule 5); that XP comes from later, more specific commands (/engage, or a stage-completion action).
 
 ## Steps
 
 1. **Identify the quest** and get the actual message text/content from the player (or a forwarded email/screenshot) — don't summarize before archiving; the Battle Log wants the full text as the raw source.
+   **If the player tells you the outcome but not the text** ("they turned me down"), do steps 2 to 6 now with the player's own words as the logged message. Then ask for the full text, and add it to that same entry when it comes. Never hold the stage change or the XP until the text arrives. Ask first only when you can't tell which quest it is or what the reply means.
 
 2. **Log the full message to the Battle Log** (data source `KERNEL:Battle Log` — fetch its schema on first use if you haven't seen it this session), linked to the quest and, if it's from a specific person, to their Hunter Network entry (create a stub contact if this is someone new).
 
@@ -23,7 +24,7 @@ Logs the message to the Battle Log, updates `Last Activity`, moves `Stage` if th
    - Panel/case study → `Panel / Case`
    - Final round → `Final Round`
    - Offer → `Offer`
-   - Rejection → `Rejected` (still counts — rewards effort, never treat this as a loss condition; see /respawn if the player wants to revive it later)
+   - Rejection → `Rejected` (still counts — rewards effort, never treat this as a loss condition; tell the player `/respawn` is there if they want to try again later)
    - Just an acknowledgment/no real update → leave `Stage` as-is
    If you're not sure which bucket a reply falls into, ask rather than guessing — a wrong stage skews the SLA clock and any XP a later command grants off of it.
 
@@ -31,5 +32,7 @@ Logs the message to the Battle Log, updates `Last Activity`, moves `Stage` if th
    **When the reply moves the quest to `Recruiter Screen` (scheduled or held) for the first time,** this is when interview prep starts. Set the `Next Action` to prepare for that screen (with its date as the due date if one is known), and offer two follow-ups: `/raid` for the full play on this role, and a focused `/intake` session to build the STAR stories this role needs (banked into the Skill Inventory). Offer, don't run them unasked. Make this offer only on that first move to `Recruiter Screen`: never when the reply moves the quest to `Rejected`, `Closed – No Response` or `Withdrawn` (there, suggest `/respawn` at most, and no interview prep).
 
 5. **If this is a completed interview stage** (Recruiter Screen/Hiring Manager/Panel/Final Round actually *completed*, not just scheduled), the boot card's Game Rules table pays out 75/100/150/200 XP respectively. Before logging, query the XP Ledger filtered to this quest for a row whose `Action` already names this exact stage (e.g. "Recruiter Screen completed: <role> @ <company>") — only log a new entry if none exists, so a `/report` re-run on the same reply, or a second reply about the same completed stage, can't double-pay it.
+
+5b. **If the reply moves the quest to `Rejected`**, query the player's own XP Ledger filtered to this quest for an existing "Quest failed (rejection)" row before logging. Only if none exists, append one +25 row ("Quest failed (rejection) — effort banked: <role> @ <company>"); a repeat `/report` adds none. In the same turn, offer the +25 lesson bonus. Non-rejection replies earn no new XP here. Read and write only the player's own instance. The weekly `/levelup` flags any `Rejected` quest that still has no such row.
 
 6. **Report back**: what changed (stage, next action), and flag if a decision or draft is now needed from the player (e.g. "want me to draft a reply?" — draft only, never send, per hard rule 1).

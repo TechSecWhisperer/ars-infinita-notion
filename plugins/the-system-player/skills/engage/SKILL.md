@@ -27,3 +27,10 @@ Stage → `Applied`, sets `Applied On` + `Last Activity`, logs the application t
 7. **Report back** concisely with the XP total, any unlocks, and what happens next. Do **not** promise a follow-up deadline here: an application with no reply yet is pre-contact, and the standing rule gives those no overdue framing. Say the quest is tracked and that the clock starts properly once a human replies.
    - Set the quest's `Next Action` to "Wait for a response" with **no** `Next Action Due`, unless the player names a real step still to do before or alongside applying.
    - If the quest has no banked talking points or STAR stories yet, you may mention it once as information. It is not a warning and not a to-do: interview prep starts when an employer replies (`/report` offers it at `Recruiter Screen`).
+
+## Application recovery
+- **Confirmed submission, no file name**: write the quest, Battle Log and letter note at once. Mark unknowns (such as the CV version) as unknown; don't wait for them.
+- **Finding a past application**: check Notion first, then the application site, then ask the player.
+- **Stories**: bank any new STAR stories the player shares in the same turn.
+- **Unwritten items**: if something could not be written to Notion this turn, list it in the reply, and add it to today's Daily Log entry as an `Unwritten:` line as soon as Notion accepts a write. The next briefing picks that line up.
+- **Reconciliation**: when the player asks what they have applied to, report applied jobs that are missing from the board. If only Notion was checked, say 'none logged', never 'none sent'.
