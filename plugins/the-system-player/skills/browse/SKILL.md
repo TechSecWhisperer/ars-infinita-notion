@@ -27,3 +27,10 @@ prepared, deferred, unavailable, and unknown; use those labels in the hand-back.
 
 ## Guardrails
 Reads are free. Before any state-changing action (submitting a form, posting) confirm with the player — hard rule 1 (never act/send on their behalf without their ok; never auto-submit). Never solve a CAPTCHA/checkpoint (hard rule 8) — use the player's own authenticated tab and have them clear it. A login-gated or CAPTCHA-gated form is the player's to complete; you prep it, they submit.
+
+## Application forms: standing-rule check
+Before opening any application form, check the site against the player's standing rules. If a rule bars the site, name the site and the rule first, and look for an employer route (the employer's own careers page) instead. Do not open the form before this check.
+
+If the posting is agency-only, say so, offer to contact the recruiter directly, and ask. Proceed only on the player's approval, and record the exception on the quest.
+
+After submission, say whether the site saved the uploaded files and shares them, or that this is unknown.
