@@ -8,6 +8,8 @@
 // everywhere they are shown.
 
 export const MECHANICS_LINE = 'No XP, progression, or player data changes.';
+// For a patch that changes when XP is given, but no XP value and no rule.
+export const XP_TIMING_LINE = 'XP values and rules are unchanged.';
 const BACKTICKED_PATH = /`[^`]*(tools\/|\.mjs)[^`]*`/;
 const ISSUE_REF = /#\d+/;
 
@@ -29,7 +31,7 @@ export function checkReleaseNotesShape({ title, summary, version, type } = {}) {
   if (sentences < 1 || sentences > 4) reasons.push('summary-sentence-count');
   if (s.length > 500) reasons.push('summary-too-long');
 
-  if (typeof type === 'string' && type.toLowerCase() === 'patch' && !s.trim().endsWith(MECHANICS_LINE)) {
+  if (typeof type === 'string' && type.toLowerCase() === 'patch' && ![MECHANICS_LINE, XP_TIMING_LINE].some((line) => s.trim().endsWith(line))) {
     reasons.push('patch-mechanics-line-missing');
   }
 

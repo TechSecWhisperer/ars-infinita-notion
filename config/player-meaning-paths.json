@@ -1,5 +1,5 @@
 {
-  "description": "Paths whose changes can alter XP, levels, badges, streaks, game rules or the player's game data. A release that touches none of them may say: No XP, progression, or player data changes. A release that touches any of them needs that line confirmed before it ships. Each prefix matches a file or everything under a folder.",
+  "description": "Paths whose changes can alter XP, levels, badges, streaks, game rules or the player's game data. A release that touches none of them may say: No XP, progression, or player data changes. A release that touches any of them needs that line confirmed before it ships. A release that changes when XP is given, but no XP value and no rule, says instead: XP values and rules are unchanged. Each prefix matches a file or everything under a folder.",
   "paths": [
     {
       "prefix": "plugins/the-system-player/references/boot-card.md",
