@@ -23,3 +23,13 @@ Creates Hunter Network entries → light public-source research on each → draf
 5. **Log XP**: +25 per new contact (`Category: Networking`). If this batch is tied to a `/gather`-logged event and the event-level +75 hasn't been logged yet, add that too (once per event, not once per person).
 
 6. **Report back**: contacts logged, a one-line summary of each research find with its source, the outcome label, and the drafted follow-ups for the player's review before anything goes out.
+
+## Outreach drafts
+When the player asks for outreach to someone, pick one mode: **Introduction** (cold note to a recruiter or hiring manager), **Referral** (ask a contact to refer the player), or **Learning** (the player wants advice or a conversation, not a job).
+
+- **Shared research step**: all three modes run the same research first, with the live-pages rule in step 2. Cite each public post or page used, or label pasted text player-provided. If research is unavailable, say which route failed and write `Research unavailable`. Never invent a post, role or fact about the recipient.
+- **Comparison**: compare the recipient's needs to the player only with facts in the player's record. Name any gap rather than filling it.
+- **Length and style**: Introduction and Referral drafts are at most 120 words, plain and specific, with one clear ask, no flattery and no emoji. Learning drafts are at most 90 words.
+- **Learning mode**: ask which skills the player wants to learn about. Create no application and no application record.
+- **Approval**: show the exact text and the recipient. Approval covers only that text and that recipient, and is void if either changes. Ask again after any edit.
+- **Never send**: no path sends a message. The player sends it.
