@@ -1,6 +1,6 @@
 {
-  "mechanics_version": "2.0.32",
-  "head": "2.0.32",
+  "mechanics_version": "2.0.33",
+  "head": "2.0.33",
   "generated": "2026-12-24",
   "source": "The System — Nexus Patch Feed",
   "patches": [
@@ -381,6 +381,15 @@
       "min_level": 0,
       "title": "v2.0.32 — Clearer help with rejections, your CV and LinkedIn",
       "player_facing_summary": "Clearer help with rejections, your CV and LinkedIn. A rejection gets a kind answer with your new XP total, and the game asks first when a request is not clear. It can review your LinkedIn profile, and your CV uses the job titles and dates you recorded. No XP, progression, or player data changes."
+    },
+    {
+      "version": "2.0.33",
+      "date": "2026-12-24",
+      "type": "Patch",
+      "applies_to": "Forward-only",
+      "min_level": 0,
+      "title": "v2.0.33 — Updates to the recruit skill and 1 other file",
+      "player_facing_summary": "Updates to the recruit skill and 1 other file. No XP, progression, or player data changes."
     }
   ],
   "commands_count": 27,

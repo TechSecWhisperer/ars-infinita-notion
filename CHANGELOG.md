@@ -6,6 +6,10 @@ Version numbers here are the **plugin version** — set in `plugins/the-system-p
 
 **What each digit means** (from v2.0.0): the **major** is a release line — Alpha was 1.x, Beta is 2.x — and also moves when an existing install must be re-run to keep working. The **minor** is a change to the game's rules: XP values, level thresholds, badge criteria, unlocks, new commands. The **patch** is everything else that reaches you — fixes, copy, delivery. A major here is a phase marker first, not a promise that something broke.
 
+## v2.0.33 — 2026-12-24
+
+**Updates to the recruit skill and 1 other file.** No XP, progression, or player data changes.
+
 ## v2.0.32 — 2026-12-24
 
 **Clearer help with rejections, your CV and LinkedIn.** A rejection gets a kind answer with your new XP total, and the game asks first when a request is not clear. It can review your LinkedIn profile, and your CV uses the job titles and dates you recorded. No XP, progression, or player data changes.
