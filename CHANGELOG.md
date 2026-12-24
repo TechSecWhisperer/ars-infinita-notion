@@ -6,6 +6,20 @@ Version numbers here are the **plugin version** — set in `plugins/the-system-p
 
 **What each digit means** (from v2.0.0): the **major** is a release line — Alpha was 1.x, Beta is 2.x — and also moves when an existing install must be re-run to keep working. The **minor** is a change to the game's rules: XP values, level thresholds, badge criteria, unlocks, new commands. The **patch** is everything else that reaches you — fixes, copy, delivery. A major here is a phase marker first, not a promise that something broke.
 
+## v2.0.32 — 2026-12-24
+
+**Clearer help with rejections, your CV and LinkedIn.** A rejection gets a kind answer with your new XP total, and the game asks first when a request is not clear. It can review your LinkedIn profile, and your CV uses the job titles and dates you recorded. No XP, progression, or player data changes.
+
+### What changed
+
+- When a company says no, the game answers with care. It shows the XP you earned and your new total.
+- If a request is not clear, the game asks which review you want before it reads or changes anything.
+- If you say you applied but do not name the job, the game asks which job it was.
+- The game can review your LinkedIn profile. It shows what does not match your records and writes new text.
+- The game changes a part of your LinkedIn profile only after you say yes to that part.
+- Your CV lists each earlier job on its own, with the title exactly as you recorded it.
+- Dates on your CV stay on the title line of each job, so that hiring software reads your jobs correctly.
+
 ## v2.0.31 — 2026-12-22
 
 **Your applications and rejections now count properly.** The game records both immediately, and a rejection gives the +25 XP that the rules already include. The weekly review shows what was missed, the game checks your own rules before it opens an application form, and story coaching asks one question at a time. XP values and rules are unchanged.

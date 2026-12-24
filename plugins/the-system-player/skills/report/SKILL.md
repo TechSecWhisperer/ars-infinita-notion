@@ -36,3 +36,13 @@ Logs the message to the Battle Log, updates `Last Activity`, moves `Stage` if th
 5b. **If the reply moves the quest to `Rejected`**, query the player's own XP Ledger filtered to this quest for an existing "Quest failed (rejection)" row before logging. Only if none exists, append one +25 row ("Quest failed (rejection) — effort banked: <role> @ <company>"); a repeat `/report` adds none. In the same turn, offer the +25 lesson bonus. Non-rejection replies earn no new XP here. Read and write only the player's own instance. The weekly `/levelup` flags any `Rejected` quest that still has no such row.
 
 6. **Report back**: what changed (stage, next action), and flag if a decision or draft is now needed from the player (e.g. "want me to draft a reply?" — draft only, never send, per hard rule 1).
+
+   **After a rejection, reply with this text instead**, with the player's own company, total and level. It replaces the `[SYSTEM]` status line, and no theme rewords it:
+   > I'm sorry about <company>. A no is hard after the work you put in.
+   > That work still counts: +25 XP. You're at <total> XP, Level <level>.
+   > I've marked the quest as Rejected and saved your words in the Battle Log. If you have their full message, paste it here and I'll add it.
+   > No rush: tell me one thing you took from this and I'll log it for another +25 XP. If you want to try this role again later, /respawn is there.
+
+   - "Quest failed (rejection)" is only the name of the XP row. Never say "Quest failed" to the player.
+   - Say "+25 XP" in the second line only when step 5b added the row in this turn. If the row was already there, say that this rejection is already logged, give the total and level, and claim no new XP.
+   - If the player already gave the full message, say that you saved it, and don't ask for it again.

@@ -10,7 +10,7 @@ Stage → `Applied`, sets `Applied On` + `Last Activity`, logs the application t
 
 ## Steps
 
-1. **Identify the quest** on the Quest Board (data source `KERNEL:Quest Board`) — match by role/company the player names. If you can't find a matching quest, ask before creating one blind (or offer to run /quest first if this is a role that was never tracked).
+1. **Identify the quest** on the Quest Board (data source `KERNEL:Quest Board`) — match by role/company the player names. If the player names neither, ask which quest it was, and say in the same reply that a role they never tracked needs `/quest` first. If you can't find a matching quest, ask before creating one blind (or offer to run /quest first if this is a role that was never tracked).
 
 2. **Idempotency check first** (boot card rule 2): if `Stage` is already `Applied` or further along, don't re-log the +50 XP — tell the player it's already marked applied and ask if something else changed (e.g. they want to log a resubmission or update the date).
 

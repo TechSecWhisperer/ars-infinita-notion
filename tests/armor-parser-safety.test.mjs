@@ -14,3 +14,9 @@ for (const name of files) {
     assert.deepEqual(bad, []);
   });
 }
+
+test('armor SKILL.md states the date-placement rule and its reasoning', () => {
+  const skill = readFileSync('plugins/the-system-player/skills/armor/SKILL.md', 'utf8');
+  assert.match(skill, /Dates only on role header lines/);
+  assert.match(skill, /Why: a parser treats a date at the start of a line as a role boundary/);
+});
