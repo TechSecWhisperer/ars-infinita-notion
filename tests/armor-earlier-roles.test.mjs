@@ -6,6 +6,10 @@ const template = readFileSync(
   new URL('../plugins/the-system-player/skills/armor/references/EXPORT-TEMPLATE.md', import.meta.url),
   'utf8',
 );
+const skill = readFileSync(
+  new URL('../plugins/the-system-player/skills/armor/SKILL.md', import.meta.url),
+  'utf8',
+).replace(/\s+/g, ' ');
 
 function section(heading) {
   const start = template.indexOf(`## ${heading}`);
@@ -26,4 +30,11 @@ test('title fields require reading the ledger and forbid composing a title', () 
   assert.match(body, /Read the Experience Ledger/);
   assert.match(body, /ATS title field/);
   assert.match(body, /Never compose/);
+});
+
+test('armor SKILL.md requires reading the ledger and forbids composing a title', () => {
+  assert.match(skill, /read the Experience Ledger/);
+  assert.match(skill, /ATS title field/);
+  assert.match(skill, /each earlier role as its own entry, with its title exactly as listed there/);
+  assert.match(skill, /Never compose/);
 });

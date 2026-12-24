@@ -50,6 +50,7 @@ Resume convention is not universal, and the failure runs both ways: a photo can 
 
 ## Notes
 - **Reusable base vs tailored:** the Status Window holds the durable profile; each `/armor` produces a role-tailored copy — never overwrite the profile with one role's framing.
+- **Titles:** read the Experience Ledger in the Status Window before filling any title field, including the ATS title field. List each earlier role as its own entry, with its title exactly as listed there; never merge roles under a grouped title. Never compose, paraphrase or invent a title; if the ledger has none for a role, ask the player.
 - **Honesty:** no invented titles, dates, employers, or metrics (hard rule 3); a real gap is disclosed, not papered over. This binds the regional profiles too — adapting to a market changes presentation, never facts.
 - **Provenance:** the library tags each rule `V` (verified against a cited source), `S` (attributed but unverified) or `G` (general practice). Never tell a player a rule comes from a named institution unless it is tagged `V`.
 - **Keeping the library current:** `node tools/resume_library.mjs sources` checks the cited pages for drift; `build` regenerates `RESUME-LIBRARY.md` from `resume-library.json`, which is the only file to hand-edit.
