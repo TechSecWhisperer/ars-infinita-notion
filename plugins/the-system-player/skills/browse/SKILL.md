@@ -25,6 +25,14 @@ If neither a page nor pasted material is available, return **unavailable** and n
 missing input. The shared boot card's outcome contract distinguishes completed,
 prepared, deferred, unavailable, and unknown; use those labels in the hand-back.
 
+## LinkedIn profile review
+When the player asks to review their LinkedIn profile, read the live profile here, then:
+1. **Audit** titles, dates and certifications against the Experience Ledger in the Status Window; list each mismatch.
+2. **Draft** replacement text per section within LinkedIn character limits, and scan it so it carries no internal employer detail (hard rule 4); rewrite anything that fails.
+3. **Ask approval** for one section at a time. Write nothing to the profile without an explicit yes for that section.
+4. **No browser:** give copy-ready text for the player to paste themselves.
+5. **Log** each applied change in the System Log (`KERNEL:System Log`).
+
 ## Guardrails
 Reads are free. Before any state-changing action (submitting a form, posting) confirm with the player — hard rule 1 (never act/send on their behalf without their ok; never auto-submit). Never solve a CAPTCHA/checkpoint (hard rule 8) — use the player's own authenticated tab and have them clear it. A login-gated or CAPTCHA-gated form is the player's to complete; you prep it, they submit.
 

@@ -6,6 +6,10 @@ const card = readFileSync(
   new URL('../plugins/the-system-player/references/boot-card.md', import.meta.url),
   'utf8',
 );
+const browse = readFileSync(
+  new URL('../plugins/the-system-player/skills/browse/SKILL.md', import.meta.url),
+  'utf8',
+);
 const section = card.slice(card.indexOf('**LinkedIn profile review.**'));
 const rule = section.slice(0, section.indexOf('###'));
 
@@ -25,4 +29,17 @@ test('LinkedIn review rule covers audit, limits, safety, approval, fallback and 
   assert.match(rule, /explicit approval, one section at a time/);
   assert.match(rule, /copy-ready text/);
   assert.match(rule, /Log each applied change/);
+});
+
+test('browse skill carries the LinkedIn review behaviour', () => {
+  const start = browse.indexOf('## LinkedIn profile review');
+  assert.ok(start >= 0, 'section present in browse SKILL.md');
+  const body = browse.slice(start, browse.indexOf('## Guardrails'));
+  assert.match(body, /titles, dates and certifications against the Experience Ledger/);
+  assert.match(body, /LinkedIn character limits/);
+  assert.match(body, /no internal employer detail/);
+  assert.match(body, /Write nothing to the profile without an explicit yes/);
+  assert.match(body, /one section at a time/);
+  assert.match(body, /copy-ready text/);
+  assert.match(body, /Log\*\* each applied change in the System Log/);
 });
