@@ -10,6 +10,8 @@ Weekly ritual: pipeline + archive stats + lint pass + 2–3 Enhancement Suggesti
 
 ## Steps
 
+**If the request is vague** ("can you review things?"), ask one question before you read or write anything: the weekly review (`/levelup`), or a quick scan of today's pipeline (`/grind`)? Start the weekly review only when the player asks for it by name, says "weekly" or "Friday review", or a scheduled run starts it.
+
 0. **Idempotency check (do this first, before anything else)**: query the XP Ledger for an existing "Weekly review completed" row in the last 7 days. If one exists, this is a same-day/same-week re-run — treat it as a continuation (patch/extend the existing review rather than redoing it) and skip the +50 XP in step 7.
 
 1. **Pre-flight**: check the latest Daily Log entry for today's local date (player's timezone) — if this is a same-day re-run, this is a continuation, not a fresh weekly review; patch/extend rather than double-logging.
