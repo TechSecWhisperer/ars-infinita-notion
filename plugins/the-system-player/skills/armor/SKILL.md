@@ -45,6 +45,7 @@ Resume convention is not universal, and the failure runs both ways: a photo can 
 
 ## ATS parse lint and parse events
 - **Lint before export.** `/armor` flags known ATS-hostile template traits: multi-column layout, non-standard headings (use the library's section names), and ambiguous date formats (use one unambiguous format, e.g. `Mar 2022`). Report each flag to the player with the fix.
+- **Dates only on role header lines.** Never open a bullet with a date phrase such as "since Sep 2026"; keep each date on the role header line. Why: a parser treats a date at the start of a line as a role boundary, so a date-led bullet splits one job into two and detaches the dates from the employer.
 - **Parse event.** When a player reports, or an ATS shows, a field read wrongly, log one event: ATS vendor, field, parsed value, CV value, probable cause. Report the event to the player in the same turn.
 - **Ledger.** Log each event in the System Log (Type: Session Note, Entry starting `ATS parse event`) and aggregate by ATS vendor, so `/levelup` can surface recurring parse failures per vendor.
 
