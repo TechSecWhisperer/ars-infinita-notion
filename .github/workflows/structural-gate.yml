@@ -19,6 +19,9 @@ jobs:
         with:
           node-version: "20"
       - run: node --test tests/*.test.mjs
+      # The tests of the release rules and of the leak check.
+      - run: node --test tools/*.test.mjs
+      - run: python3 tests/test_leak_check.py
       # The battery hard-fails on an unbuilt dist/ rather than reporting
       # success without running, so this build step is load-bearing.
       - run: node builder.mjs
@@ -30,6 +33,9 @@ jobs:
       - run: node ../../tools/generate_catalog.mjs --check
         working-directory: packages/system-skills
       - run: node --test test/source-install-build.test.mjs
+        working-directory: packages/system-skills
+      # An update must replace an installed skill whole, or put the old one back.
+      - run: node test/swap.mjs
         working-directory: packages/system-skills
 
       # builder.mjs regenerates the committed generated files, so the steps
