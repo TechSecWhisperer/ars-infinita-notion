@@ -30,7 +30,7 @@ Stage → `Applied`, sets `Applied On` + `Last Activity`, logs the application t
 
 ## Application recovery
 - **Confirmed submission, no file name**: write the quest, Battle Log and letter note at once. Mark unknowns (such as the CV version) as unknown; don't wait for them.
-- **Finding a past application**: check Notion first, then the application site, then ask the player.
+- **Finding a past application**: check Notion first, then the application site, then ask the player. Keep that order in the reply: say what Notion shows, name the application site as the next place to look, and only then ask for a detail such as the role or the date.
 - **Stories**: bank any new STAR stories the player shares in the same turn.
 - **Unwritten items**: if something could not be written to Notion this turn, list it in the reply, and add it to today's Daily Log entry as an `Unwritten:` line as soon as Notion accepts a write. The next briefing picks that line up.
 - **Reconciliation**: when the player asks what they have applied to, report applied jobs that are missing from the board. If only Notion was checked, say 'none logged', never 'none sent'.
