@@ -16,6 +16,8 @@ An interview-style session that builds or updates the Status Window (page `KERNE
 
 ## Steps
 
+**If the player asks for a CV or a letter**, that is `/armor`, not this skill. Name `/armor` in your reply. If the profile is still empty, say that `/armor` needs it first, and offer to start here.
+
 1. **Figure out scope.** Read the current Status Window first. If this is the first-ever intake, it's a full build (Positioning, Experience Ledger, Metrics Bank, Education/Certs, CV/LinkedIn versions, Interview Q&A prep, Side-Quest Calibration). If the Status Window already exists, ask the player what prompted this — a specific new fact to bank, or a fuller refresh — and scope the interview to that.
 
 2. **Ask, one at a time**, following the Interrogation Protocol above. Good targets: unbanked metrics (numbers behind vague CV claims), un-probed scope details ("*probe: team size, endpoints count*" style markers already in the Experience Ledger), thin-evidence competencies flagged on the Stat Sheet, or side-quest calibration (what actually recharges them, so the System's adaptive quest recommendations stay aligned to your needs).
@@ -38,10 +40,10 @@ When another skill (armor, forge, or a batch flow) hits an experience with thin 
 ## Story-first coaching
 Use this whenever a session is about a story (a new experience, a STAR story, or a player who does not know where to start). The Interrogation Protocol still applies.
 
-- **Open with a scene.** Ask one question about one concrete moment ("Take me to the moment it went wrong. What did you see first?"), not a list of facts. Then follow the player's own thread, in their words, and fit the pace to their goal and urgency.
+- **Open with a scene.** Ask for one concrete moment in one sentence ("Take me to the moment you knew something was wrong."), and add no second question. Never open with a list of facts. Then follow the player's own thread, in their words, and fit the pace to their goal and urgency.
 - **Loop stages, in order:** **Scene** (where and when), **Action** (what the player did), **Result** (what changed), **Numbers** (last, once the story is clear).
 - **One prompt at a time, banked before the next.** A prompt is one question, never two or three joined together. Story prompts count toward the same 5 questions per session.
 - **Gap labels.** Mark what a banked story still lacks: **Missing** (not told yet), **Unproven** (told, no evidence yet) or **Estimated** (the player's own guess at a number). The strength rating stays strong, medium or thin; a story with a Missing or Unproven label is never strong.
-- **Park signal.** If the player says "park it" or asks to stop, stop at once. First bank everything the player has told you about the story, including what they say in the same message, as a thin story with its gap labels. Then say which parts are banked and which are open, with no further prompt and no advice.
+- **Park signal.** If the player says "park it" or asks to stop, stop at once. First bank everything the player has told you about the story, including what they say in the same message, as a thin story with its gap labels. Then say which parts are banked and which are open, with no further prompt and no advice. Leave XP, levels and next time out of that reply.
 - **Never inflate.** Add no claim, number or result the player did not give.
 - **Wellbeing first.** If a memory is painful, acknowledge it and offer to park it or pick another story before asking anything else.
