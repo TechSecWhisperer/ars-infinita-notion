@@ -6,6 +6,22 @@ Version numbers here are the **plugin version** — set in `plugins/the-system-p
 
 **What each digit means** (from v2.0.0): the **major** is a release line — Alpha was 1.x, Beta is 2.x — and also moves when an existing install must be re-run to keep working. The **minor** is a change to the game's rules: XP values, level thresholds, badge criteria, unlocks, new commands. The **patch** is everything else that reaches you — fixes, copy, delivery. A major here is a phase marker first, not a promise that something broke.
 
+## v2.0.34 — 2027-01-02
+
+**Clearer drafts, and the game picks the right command.** Say what you want in plain words, and the game starts the command that fits or tells you that none fits. It can write a short note to one person, and it saves your reasons and corrections for later drafts in your own workspace. XP values and rules are unchanged.
+
+### What changed
+
+- You can say what you want in plain words. The game starts the command that fits and tells you which one it uses.
+- If no command fits, the game tells you and notes it in your System Log.
+- /recruit can write a note to one person: an introduction, a request for a referral, or a request for advice. It never sends the note, and a draft earns no XP.
+- Letters, CVs, messages and form answers follow one writing standard: a target length, your own voice, and only facts from your records.
+- If the game does not know why you want a job, it asks you once and keeps your answer.
+- When you correct a draft, the game keeps the correction for your next drafts.
+- If you ask for a CV before your profile is filled in, the game offers to start /intake and waits for your yes.
+- If the game cannot open web pages, it asks you to paste the page text.
+- The install guide is in plainer English.
+
 ## v2.0.33 — 2026-12-31
 
 **3 changes to the player plugin.** This release: /intake opens a story with one prompt and names /armor for a CV; /engage names the application site before it asks about a past application; Correct the plugin and package guides to plain English. No XP, progression, or player data changes.
