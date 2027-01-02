@@ -1,7 +1,7 @@
 {
-  "mechanics_version": "2.0.33",
-  "head": "2.0.33",
-  "generated": "2026-12-31",
+  "mechanics_version": "2.0.34",
+  "head": "2.0.34",
+  "generated": "2027-01-02",
   "source": "The System — Nexus Patch Feed",
   "patches": [
     {
@@ -390,6 +390,15 @@
       "min_level": 0,
       "title": "v2.0.33 — 3 changes to the player plugin",
       "player_facing_summary": "3 changes to the player plugin. This release: /intake opens a story with one prompt and names /armor for a CV; /engage names the application site before it asks about a past application; Correct the plugin and package guides to plain English. No XP, progression, or player data changes."
+    },
+    {
+      "version": "2.0.34",
+      "date": "2027-01-02",
+      "type": "Patch",
+      "applies_to": "Forward-only",
+      "min_level": 0,
+      "title": "v2.0.34 — Clearer drafts, and the game picks the right command",
+      "player_facing_summary": "Clearer drafts, and the game picks the right command. Say what you want in plain words, and the game starts the command that fits or tells you that none fits. It can write a short note to one person, and it saves your reasons and corrections for later drafts in your own workspace. XP values and rules are unchanged."
     }
   ],
   "commands_count": 27,

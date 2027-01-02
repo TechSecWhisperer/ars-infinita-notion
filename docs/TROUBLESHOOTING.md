@@ -38,7 +38,7 @@ It means the Seed. The link is in the README, in your setup path's step 2 — yo
 
 Two causes, both about where the context files landed.
 
-**On the Claude desktop app:** the app has *no access to your files at all* until you connect a folder to the session. The app does not have restricted access: it has none. `/awaken` will build your entire Notion workspace happily and then fail at the last step, because it has nowhere to write. If you saw a message that your current session has no connected folders on this device, that was this. Connect a folder and run `/awaken` again — it is safe to re-run and will not rebuild anything already in Notion.
+**On the Claude desktop app:** the app has *no access to your files at all* until you connect a folder to the session. The app does not have restricted access: it has none. `/awaken` will build your entire Notion workspace happily and then fail at the last step, because it has nowhere to write. If you saw a message that your current session has no connected folders on this device (*"No folders are connected to this device for the current session"*), that was this. Connect a folder and run `/awaken` again — it is safe to re-run and will not rebuild anything already in Notion.
 
 **Anywhere else:** you ran `/awaken` from an arbitrary folder, so the files landed in an arbitrary folder. Move them to the folder you actually work in, or just re-run `/awaken` from there.
 

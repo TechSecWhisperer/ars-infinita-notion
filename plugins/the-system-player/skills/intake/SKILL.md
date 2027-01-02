@@ -16,7 +16,7 @@ An interview-style session that builds or updates the Status Window (page `KERNE
 
 ## Steps
 
-**If the player asks for a CV or a letter**, that is `/armor`, not this skill. Name `/armor` in your reply. If the profile is still empty, say that `/armor` needs it first, and offer to start here.
+**If the player asks for a CV or a letter**, that is `/armor`, not this skill. Name `/armor` in your reply. If the profile is still empty, say that `/armor` needs it first, and offer to start here. Then stop and wait for the player's answer. Ask no intake question in that reply.
 
 1. **Figure out scope.** Read the current Status Window first. If this is the first-ever intake, it's a full build (Positioning, Experience Ledger, Metrics Bank, Education/Certs, CV/LinkedIn versions, Interview Q&A prep, Side-Quest Calibration). If the Status Window already exists, ask the player what prompted this — a specific new fact to bank, or a fuller refresh — and scope the interview to that.
 

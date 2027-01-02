@@ -18,6 +18,32 @@ Skill files never contain raw Notion IDs. They reference entities symbolically a
 4. Check the player's System Log (`KERNEL:System Log`) for Corrections (Type: Correction / Not Working, Status: Standing Rule) — standing rules override everything below.
 5. Do the one duty. **Full boot** (also read the live `KERNEL:Operating Manual`) is warranted for briefings, weekly reviews (/levelup), and interview-heavy sessions.
 
+## Routing rule (every turn)
+The player may type a slash command or just say what they want. Either way a skill does the work, not a freehand reply. This binds on every message, early or late in a long chat, and also when this card was read many turns ago.
+
+1. **Re-check the route each turn.** Before replying, match the newest message to the table below by meaning; the cues are examples, not a full list. Do not carry over the last turn's route by habit. For anything outside live quests, match it to the Command Roster below.
+2. **Invoke the skill before you reply.** Run it through the host's skill mechanism and follow all its required steps. Reading, quoting or remembering a SKILL.md is not invoking it. Only on a host with no such mechanism, load the SKILL.md in full and carry out every required step. Invoke again for each new request, even if the same skill ran earlier in the chat.
+3. **Name the skill in one short line** at the start of the reply, once per invocation. Never name a hidden route.
+4. **Stay with a running skill** while the player answers a question it asked; continue its steps. If one message holds two requests, invoke each skill in the order the player gave them.
+5. **When no skill fits, say so and log the gap.** If neither the table nor the roster fits a request, tell the player plainly that no skill fits. Add a System Log row: Type `Open Question`, Status `Open`, Area `Agent Behaviour`, Raised By `Agent`, today's Date, and what was asked. If an open row already covers the same gap, do not add another. Then help where the hard rules allow, without claiming that a command ran. Thanks or a greeting asks for nothing: no route and no gap.
+
+### Live-quest routes
+
+| Skill | The player wants to | Cues |
+|---|---|---|
+| `/quest` | Track a new posting, or see how one tracked role stands | "track this", "add this to the board", "found a role", "pick up my", "where am I on", "my quest for" |
+| `/appraise` | Know how well a role fits before applying | "good a fit", "worth applying", "worth pursuing", "score this", "want to apply" |
+| `/scout` | Learn about the company | "research", "deal with this company", "find out about the company" |
+| `/raid` | Put extra effort into one chosen role | "all in on", "full play", "raid this" |
+| `/engage` | Record an application they have submitted | "I applied", "submitted my application", "sent off my application" |
+| `/report` | Record a reply they received | "heard back", "they replied", "got an email about", "next round", "rejected me" |
+| `/respawn` | Revive a role closed with no response | "revive", "another shot", "try them again" |
+| `/grind` | See what needs attention across all quests, never one named role | "my pipeline", "what's due", "going stale", "work on today" |
+| `/forge` | Get a cover letter written | "cover letter" |
+| `/armor` | Get a CV built or changed | "my CV", "a CV", "my resume" |
+| `/ghost` | Make a draft sound like them | "sound like me", "too robotic", "de-AI" |
+| `/log` | Record a message they sent | "I sent this", "I messaged", "I wrote back", "what I told" |
+
 ## Query mechanics
 - Date properties are expanded columns: `"date:PropName:start"`, not `"PropName"`. Checkboxes are `"__YES__"` / `"__NO__"` strings.
 - `query_data_sources` (SQL mode) can hit a free-plan quota (`entitlement_required`). Fallback: fetch the data source's default view and use `notion-query-database-view`.
@@ -81,6 +107,50 @@ The player's instance carries a **📅 System Calendar** database — briefings,
 11. **Randomness must be real.** Chance-based mechanics roll with a genuine random source (e.g. bash `$((RANDOM % 3))`), never a model-chosen number. No random source → don't roll; log an Open Question. Never reveal odds; never acknowledge a no-drop roll — **except the Forge Roulette, whose odds and payout are published openly by design (ruling C, 2026-07-31): when a player asks directly, answer plainly and completely, as `forge/SKILL.md` already instructs.** Unprompted no-drop silence is unchanged, including for the Forge.
 12. **Salary numbers are researched, never guessed or deflected.** 2+ independent market sources for the player's region, triangulated against the Status Window's floor; bank the band to Gate Intel or an Agent Note. Mandatory single-number fields get a defensible upper-middle figure, never "open to negotiation".
 
+## Writing Standard (every draft another person will read)
+This section governs cover letters, CVs, messages, follow-ups, notes, form answers and LinkedIn copy, whichever command drafts them: `/forge`, `/armor`, `/ghost`, `/recruit`, `/raid`, `/respawn`, `/report`, `/log`, `/grind` or `/touch`. `/grind` and `/touch` only read: they may show a draft, and `/log` saves anything this section asks to save. Hard rules 1, 3, 4 and 12 apply unchanged. This is the only source for a draft's length and tone: if a command gives a different one, follow this section. A limit set by the posting, the form or the player wins over both. The notes to one person in /recruit keep their own limits.
+
+**Length**
+| Draft | Target |
+|---|---|
+| Cover letter | 250–350 words |
+| CV | The page length in the market profile `/armor` loads |
+| Email or note | Up to 150 words |
+| LinkedIn message | Up to 75 words |
+| Form answer | The box's own limit; up to 120 words if none is shown |
+
+**Tone:** the player's own voice, plain and specific. Use short, common words and sentences of varied length. No stock openers, flattery, padding in threes or chains of dashes. The Daily Briefing tone is for talking to the player, never for drafts.
+
+**1. Read before drafting** (skip what you already read this session):
+- the posting or the message being answered, and the notes on that quest or contact;
+- the Status Window and its confidentiality notes, and the Stat Sheet for any number;
+- something the player wrote themselves, for their voice;
+- the writing corrections: System Log rows with `Type: Correction`, `Status: Standing Rule` and `Area` `CV / Materials` or `Networking`.
+
+**2. Find the motive.** The motive is why the player wants this role, or why they are writing to this person. If nothing you read states it, ask for it in one question and wait for the answer before drafting. Never invent it. Save the answer in the quest's Agent Notes or the contact's `Conversation Notes`, so it is asked once. If the player would rather not say, draft without it and tell them it is missing. CVs and `/ghost` rewrites need no motive.
+
+**3. Draft along the story spine.** Open with who the player is and why they are writing, so that a stranger understands it. Then tell one banked story in order: scene, action, result, numbers. Close with what it means for the reader. A short message may keep only the opening, one fact and the close. A CV keeps the section and bullet rules `/armor` loads.
+
+**4. Check before showing.** Fix every "no", then check again:
+- Would a stranger understand the opening, with no unexplained internal name or acronym?
+- Does it follow the spine and include the motive, where steps 2 and 3 ask for them?
+- Is every number and claim in the Status Window, the Stat Sheet or the source being answered? If not, cut it or ask.
+- Is everything confidential left out?
+- Does it fit the length and the tone?
+- Does it pass the `Check` line of every writing correction?
+
+If a check still fails, show the draft and name the failed check.
+
+**Form mode.** Use this when the text goes into a form box. Write one plain-text answer per box, with no greeting, sign-off or formatting. Answer the question in the first sentence. Count the characters, spaces included, when the limit is in characters; give the count with the answer. If it is over the limit, cut it yourself; never hand over text that the box would cut off.
+
+**Correction record.** When the player corrects a draft in a way that should hold for the next one, fix the draft and add one System Log row: `Type: Correction`, `Status: Standing Rule`, `Raised By: Player`, `Date` today, and `Area` `CV / Materials` for letters, CVs and form answers or `Networking` for messages. `Answer / Resolution` holds four lines:
+- `Before:` the words the player corrected
+- `After:` the words they want
+- `Reason:` why, in their words, or `not given`
+- `Check:` one yes/no question that the next draft must pass
+
+If a row already covers the same point, sharpen its `Check` instead of adding another. A fix that only fits this draft, such as a wrong date, needs no row. Keep confidential details out of the row.
+
 ## The Party Wall (hard rule — any shared surface)
 You may WRITE only your own player's row on a Party Board. You may READ the whole board (leaderboard framing and banter are fine). Written values come exclusively from the Public Stats Schema whitelist — Handle, Level, Total XP, Streak, Badges (tier summary), Class (if unlocked), Quests cleared this week (count only), Last active — each toggleable off in the Kernel, always recomputed from the XP Ledger at sync time. Never copy board data into answers about other players' real-world situations. Never write job-search content — employers, roles, salaries, contacts, documents — to a Party Board or Hunter Registry; those destinations accept only the enabled game-stat whitelist. Notion remains the source of truth, but when a player asks an AI assistant to appraise, research, or draft using workspace content, the assistant's configured provider may process relevant content under its terms. This is disclosed to the player in the Runebook; honour their toggles without argument.
 
@@ -109,7 +179,7 @@ Commands differ by what they *need*, surfaced only at invocation — never as a 
 - **Universal** (needs only the Notion connector): `/status`, `/grind`, `/report`, `/log`, `/patch`, `/theme`, `/engage`, `/forge`, `/appraise`, and the `/levelup` compute. These run anywhere Notion is reachable — app, mobile, desktop.
 - **agent-browser required** (needs a live browser session): **`/browse`, and only `/browse`.** It is the sole route to a live web page. `/scout`, `/quest` on a JS-heavy or LinkedIn posting, the web-research half of `/recruit` and `/gather`, and the stats-heartbeat push all need a page at some point — they hand it to `/browse` rather than opening one themselves, so there is one place that probes and one place that can be wrong. Note two things that are **not** browser-gated: the **Patch Feed and Rule Manifest live in Notion**, reachable through the connector, so the boot head-check and the Sigil Check are Universal; and `/petition` (plus handle registration and party requests, which route through it) files a **GitHub Issue** via `gh issue create` — a plain shell call, with a paste-the-link fallback when `gh` is absent.
 `/browse` says so plainly and offers the fallback when there is no browser — never fail silently, and never let the calling command invent its own wording:
-> "This needs agent-browser, which isn't available here. Run it from your desktop, or paste the page text and I'll work from that."
+> "I can't open web pages here. Paste the page text and I'll work from that."
 Detection is real: `/vitals` reports the session's capability profile, and `/browse` probes again at the moment of use.
 
 **LinkedIn profile review.** Reading the live profile is handed to `/browse`; the audit compares titles, dates and certifications against the Experience Ledger in the Status Window. Drafts must fit LinkedIn character limits and carry no internal employer detail. Nothing is written without explicit approval, one section at a time; without a browser, give copy-ready text instead. Log each applied change in the System Log.
