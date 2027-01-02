@@ -15,7 +15,7 @@ Read the shared boot card `${CLAUDE_SKILL_DIR}/../../references/boot-card.md` fi
 4. **Act on refs.** `agent-browser click @e1`, `agent-browser fill @e2 "text"`, `agent-browser type @e3 "text"`, `agent-browser screenshot [path]` as needed. Refs persist — snapshot once, then act, don't re-query blindly. Prefer `agent-browser batch "open <url>" "snapshot -i" "click @e1"` to run a known sequence in one process. Typed tools with approval prompts are available via `agent-browser mcp --tools core,network,react`.
 5. **Report one of three outcomes to the caller — always one of these, never silence.**
    - **`reached`** — the page loaded; hand back what was asked for.
-   - **`no browser`** — agent-browser is absent or unhealthy here. Say so and offer the fallback: "This needs agent-browser, which isn't available here — run it from your desktop, or paste the page text and I'll work from that."
+   - **`no browser`** — agent-browser is absent or unhealthy here. Say so and offer the fallback: "I can't open web pages here. Paste the page text and I'll work from that."
    - **`unreachable`** — the browser is healthy but the page is not readable: 404 or dead link, a login wall, a bot-detection block, or a checkpoint only the player can clear. Say which of those it was, because the fix differs, and offer the same paste-the-text fallback.
    Never report a browser action as done when it wasn't, and never let a caller infer success from an absent answer.
 

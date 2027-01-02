@@ -26,6 +26,6 @@ Give a short, plain profile framed by capability, never as a device-class verdic
 > `[VITALS]` Notion ✅ · agent-browser ✅ healthy · MCP-capable · Patch Feed ✅ — everything runs here, including /scout, live /quest, and the stats heartbeat.
 
 or degraded:
-> `[VITALS]` Notion ✅ · agent-browser ❌ not available · app-only — universal commands run here; browser-required ones (/scout, live /quest, /recruit & /gather research) need your desktop, or paste the page text and I'll work from that.
+> `[VITALS]` Notion ✅ · agent-browser ❌ not available · app-only — universal commands run here; browser-required ones (/scout, live /quest, /recruit & /gather research) can't open web pages here, so paste the page text and I'll work from that.
 
 Other commands read this profile to decide whether to run, degrade, or offer the fallback (boot-card "Capability tiers"). If the player invoked `/vitals` directly, stop after reporting; if it was auto-run at boot, hold the profile in mind and continue to their actual request.
