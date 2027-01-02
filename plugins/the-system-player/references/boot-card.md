@@ -18,6 +18,32 @@ Skill files never contain raw Notion IDs. They reference entities symbolically a
 4. Check the player's System Log (`KERNEL:System Log`) for Corrections (Type: Correction / Not Working, Status: Standing Rule) — standing rules override everything below.
 5. Do the one duty. **Full boot** (also read the live `KERNEL:Operating Manual`) is warranted for briefings, weekly reviews (/levelup), and interview-heavy sessions.
 
+## Routing rule (every turn)
+The player may type a slash command or just say what they want. Either way a skill does the work, not a freehand reply. This binds on every message, early or late in a long chat, and also when this card was read many turns ago.
+
+1. **Re-check the route each turn.** Before replying, match the newest message to the table below by meaning; the cues are examples, not a full list. Do not carry over the last turn's route by habit. For anything outside live quests, match it to the Command Roster below.
+2. **Invoke the skill before you reply.** Run it through the host's skill mechanism and follow all its required steps. Reading, quoting or remembering a SKILL.md is not invoking it. Only on a host with no such mechanism, load the SKILL.md in full and carry out every required step. Invoke again for each new request, even if the same skill ran earlier in the chat.
+3. **Name the skill in one short line** at the start of the reply, once per invocation. Never name a hidden route.
+4. **Stay with a running skill** while the player answers a question it asked; continue its steps. If one message holds two requests, invoke each skill in the order the player gave them.
+5. **When no skill fits, say so and log the gap.** If neither the table nor the roster fits a request, tell the player plainly that no skill fits. Add a System Log row: Type `Open Question`, Status `Open`, Area `Agent Behaviour`, Raised By `Agent`, today's Date, and what was asked. If an open row already covers the same gap, do not add another. Then help where the hard rules allow, without claiming that a command ran. Thanks or a greeting asks for nothing: no route and no gap.
+
+### Live-quest routes
+
+| Skill | The player wants to | Cues |
+|---|---|---|
+| `/quest` | Track a new posting, or see how one tracked role stands | "track this", "add this to the board", "found a role", "pick up my", "where am I on", "my quest for" |
+| `/appraise` | Know how well a role fits before applying | "good a fit", "worth applying", "worth pursuing", "score this", "want to apply" |
+| `/scout` | Learn about the company | "research", "deal with this company", "find out about the company" |
+| `/raid` | Put extra effort into one chosen role | "all in on", "full play", "raid this" |
+| `/engage` | Record an application they have submitted | "I applied", "submitted my application", "sent off my application" |
+| `/report` | Record a reply they received | "heard back", "they replied", "got an email about", "next round", "rejected me" |
+| `/respawn` | Revive a role closed with no response | "revive", "another shot", "try them again" |
+| `/grind` | See what needs attention across all quests, never one named role | "my pipeline", "what's due", "going stale", "work on today" |
+| `/forge` | Get a cover letter written | "cover letter" |
+| `/armor` | Get a CV built or changed | "my CV", "a CV", "my resume" |
+| `/ghost` | Make a draft sound like them | "sound like me", "too robotic", "de-AI" |
+| `/log` | Record a message they sent | "I sent this", "I messaged", "I wrote back", "what I told" |
+
 ## Query mechanics
 - Date properties are expanded columns: `"date:PropName:start"`, not `"PropName"`. Checkboxes are `"__YES__"` / `"__NO__"` strings.
 - `query_data_sources` (SQL mode) can hit a free-plan quota (`entitlement_required`). Fallback: fetch the data source's default view and use `notion-query-database-view`.
