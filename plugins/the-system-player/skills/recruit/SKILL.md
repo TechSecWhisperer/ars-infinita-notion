@@ -1,6 +1,6 @@
 ---
 name: recruit
-description: Logs new people the player met (usually at an event) into Hunter Network, researches each from public sources, and drafts personalised follow-ups on a schedule. Use when the player says "at [event] I met...", "I connected with these people", "add these contacts", or "/recruit [names + notes]".
+description: Logs new people the player met (usually at an event) into Hunter Network, researches each from public sources, and drafts personalised follow-ups on a schedule. Use when the player says "at [event] I met...", "I connected with these people", "add these contacts", or "/recruit [names + notes]". Also drafts outreach to one person, such as an introduction, a request for a referral, or a note to learn from someone ("write a cold note to X", "ask Y to refer me", "I want to learn from Z").
 ---
 
 Read the shared boot card `${CLAUDE_SKILL_DIR}/../../references/boot-card.md` first for IDs and hard rules.
@@ -23,3 +23,20 @@ Creates Hunter Network entries → light public-source research on each → draf
 5. **Log XP**: +25 per new contact (`Category: Networking`). If this batch is tied to a `/gather`-logged event and the event-level +75 hasn't been logged yet, add that too (once per event, not once per person).
 
 6. **Report back**: contacts logged, a one-line summary of each research find with its source, the outcome label, and the drafted follow-ups for the player's review before anything goes out.
+
+## Outreach drafts
+
+Use this part when the player asks for a note to one person. Steps 1 to 6 above are for new contacts that the player met; here only the parts named below apply.
+
+1. **Pick one mode.** If the request fits two, ask which one.
+   - **Introduction**: a first note to a recruiter or hiring manager.
+   - **Referral**: a request to a contact to refer the player.
+   - **Learning**: the player wants advice or a conversation, not a job. Ask which skills or topics they want to learn about.
+2. **Research the recipient** with step 2 above, in every mode, including its rule for a page that cannot be read. Name the public post or page that each fact comes from. Never invent a post, a role or a fact about the recipient.
+3. **Compare only with the player's record**: the Status Window and the Stat Sheet. Name a gap; do not fill it.
+4. **Write the draft**: at most 120 words for Introduction and Referral, at most 90 for Learning. One clear request, plain and specific, no flattery, no emoji.
+5. **Ghost pass (mandatory).** Apply the /ghost rewrite before the player sees the draft. Then count the words again and keep the limit.
+6. **Show the exact text and the recipient, and ask for approval.** Approval is for that text and that recipient only. If either changes, ask again.
+7. **Never send it.** The player sends it, and then logs it with /log.
+
+An outreach draft creates no quest and no application, in any mode, and it earns no XP. A recipient who is not in Hunter Network yet is added with step 1 only when the player says yes; then the usual +25 and the follow-up ladder apply.
